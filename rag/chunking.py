@@ -1,9 +1,13 @@
 """Chunking Parent-Document : enfants vectorisés, parents donnés au LLM.
 
 Les tailles sont exprimées en MOTS (approximation simple d'un nombre de tokens).
-Les tableaux ne sont jamais découpés : 1 tableau = 1 chunk (Table-Aware).
+Un tableau forme d'abord un seul chunk (son parent complet). `enforce_token_limit` découpe ensuite
+tout chunk dépassant la limite de tokens du modèle d'embeddings : texte par fenêtres de mots,
+tableaux par groupes de lignes avec l'en-tête répétée. Sans cela, la fin d'un chunk trop long
+n'est pas vectorisée et les chiffres qu'elle contient ne sont jamais retrouvés.
 """
-from dataclasses import dataclass
+from collections.abc import Callable
+from dataclasses import dataclass, replace
 
 from rag.parsing import PageContent
 
@@ -74,3 +78,50 @@ def build_chunks(
             )
             index += 1
     return chunks
+
+
+def _fit_text(text: str, count_tokens: Callable[[str], int], max_tokens: int) -> list[str]:
+    words = text.split()
+    ratio = max(count_tokens(text) / len(words), 0.1)
+    size = max(1, int(max_tokens / ratio * 0.95))
+    while size > 1:
+        pieces = split_words(text, size, size // 8)
+        if all(count_tokens(piece) <= max_tokens for piece in pieces):
+            return pieces
+        size = max(1, int(size * 0.85))
+    return split_words(text, 1)
+
+
+def _fit_table(table: str, count_tokens: Callable[[str], int], max_tokens: int) -> list[str]:
+    lines = table.split("\n")
+    if len(lines) < 3:
+        return [table]
+    header, groups, current = lines[:2], [], []
+    for row in lines[2:]:
+        candidate = "\n".join(header + current + [row])
+        if current and count_tokens(candidate) > max_tokens:
+            groups.append("\n".join(header + current))
+            current = [row]
+        else:
+            current.append(row)
+    groups.append("\n".join(header + current))
+    return groups
+
+
+def enforce_token_limit(
+    chunks: list[Chunk], count_tokens: Callable[[str], int], max_tokens: int
+) -> list[Chunk]:
+    """Découpe les chunks dont le texte dépasse `max_tokens` ; le parent reste inchangé."""
+    if max_tokens <= 0:
+        return chunks
+    fitted: list[Chunk] = []
+    for chunk in chunks:
+        if count_tokens(chunk.text) <= max_tokens:
+            pieces = [chunk.text]
+        elif chunk.chunk_type == "table":
+            pieces = _fit_table(chunk.text, count_tokens, max_tokens)
+        else:
+            pieces = _fit_text(chunk.text, count_tokens, max_tokens)
+        for piece in pieces:
+            fitted.append(replace(chunk, text=piece, chunk_index=len(fitted)))
+    return fitted

@@ -82,7 +82,12 @@ def run_offline(items: list[dict], args: argparse.Namespace) -> dict:
         Path(args.raw_dir), cfg.child_words, cfg.child_overlap, cfg.parent_words, not args.no_ocr
     )
     index = BM25Index(hits)
-    print(f"{len(hits)} chunks indexés hors ligne (BM25 seul)")
+    available = {h["doc_id"] for h in hits}
+    skipped = [i for i in items if i["expected_doc"] not in available]
+    items = [i for i in items if i["expected_doc"] in available]
+    print(f"{len(hits)} chunks indexés hors ligne (BM25 seul), documents : {sorted(available)}")
+    if skipped:
+        print(f"{len(skipped)} question(s) ignorée(s) : document absent du corpus")
     ranks = [first_rank(index.search(i["question"], 20), i) for i in items]
     return {"modes": {"BM25 seul": summarize(ranks)}, "latencies": {}, "traps": []}
 
@@ -194,6 +199,7 @@ def main() -> None:
     parser.add_argument("--golden", default=str(ROOT / "data" / "benchmark_golden.json"))
     parser.add_argument("--raw-dir", default=str(ROOT / "data" / "raw"))
     parser.add_argument("--collection")
+    parser.add_argument("--docs", nargs="+", help="ne garder que les questions de ces documents")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--no-ocr", action="store_true", help="hors ligne : sans repli OCR")
     parser.add_argument("--only-validated", action="store_true")
@@ -202,6 +208,9 @@ def main() -> None:
 
     items = load_golden(Path(args.golden), args.only_validated)
     all_items = load_golden(Path(args.golden))
+    if args.docs:
+        items = [i for i in items if i["expected_doc"] in args.docs]
+        all_items = [i for i in all_items if i["expected_doc"] in args.docs]
     validated = sum(1 for i in all_items if i.get("validated"))
     print(f"{len(items)} questions évaluées ({validated}/{len(all_items)} validées humainement)")
     result = run_offline(items, args) if args.offline else run_online(items, args)
