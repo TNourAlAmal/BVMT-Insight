@@ -1,5 +1,3 @@
-version: '3.8'
-
 # ==============================================================================
 # Docker Compose de Developpement — Projet Federateur AI-BD_BI
 # Services : Qdrant (Base Vectorielle HNSW) & PostgreSQL 16 (Metadonnees)
