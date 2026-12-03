@@ -33,3 +33,10 @@ def test_first_rank_and_summary():
     stats = summarize([1, 2, None])
     assert stats["hit@1"] == 1 / 3 and stats["hit@5"] == 2 / 3
     assert abs(stats["mrr"] - 0.5) < 1e-9
+
+
+def test_mrr_uses_the_same_top5_cutoff_for_every_mode():
+    # Un rang 7 (dense Top-20) ne doit pas rapporter de points face au reranker (Top-5).
+    stats = summarize([7, None])
+    assert stats["hit@5"] == 0 and stats["mrr"] == 0
+    assert abs(summarize([5])["mrr"] - 0.2) < 1e-9

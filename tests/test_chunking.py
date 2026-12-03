@@ -79,3 +79,13 @@ def test_enforce_token_limit_splits_tables_by_rows_and_repeats_header():
         table.split("\n")[2:]
     )
     assert all(c.chunk_type == "table" and c.parent_text == table for c in result)
+
+
+def test_enforce_token_limit_handles_a_single_table_row_longer_than_the_limit():
+    from rag.chunking import Chunk, enforce_token_limit
+
+    long_cell = " ".join(f"x{i}" for i in range(50))
+    table = table_to_markdown([["Poste", "2024"], [long_cell, "1"], ["court", "2"]])
+    result = enforce_token_limit([Chunk(table, table, 1, 0, "table")], _words, max_tokens=20)
+    assert all(_words(c.text) <= 20 for c in result)
+    assert "x49" in " ".join(c.text for c in result)

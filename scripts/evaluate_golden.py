@@ -46,12 +46,14 @@ def first_rank(ranking: list[dict], item: dict, k: int | None = None) -> int | N
     return None
 
 
-def summarize(ranks: list[int | None]) -> dict[str, float]:
+def summarize(ranks: list[int | None], k: int = 5) -> dict[str, float]:
+    """Hit@1, Hit@5 et MRR@k. Même coupure k pour tous les modes : le reranker ne renvoie que
+    5 résultats, compter le rang 6 à 20 pour les autres modes fausserait la comparaison."""
     n = len(ranks) or 1
     return {
         "hit@1": sum(1 for r in ranks if r == 1) / n,
         "hit@5": sum(1 for r in ranks if r is not None and r <= 5) / n,
-        "mrr": sum(1 / r for r in ranks if r) / n,
+        "mrr": sum(1 / r for r in ranks if r is not None and r <= k) / n,
     }
 
 
@@ -121,7 +123,7 @@ def run_online(items: list[dict], args: argparse.Namespace) -> dict:
 
 
 def metrics_table(modes: dict) -> str:
-    rows = ["| Mode | Hit@1 | Hit@5 | MRR |", "| :--- | :-: | :-: | :-: |"]
+    rows = ["| Mode | Hit@1 | Hit@5 | MRR@5 |", "| :--- | :-: | :-: | :-: |"]
     for name, m in modes.items():
         rows.append(f"| {name} | {m['hit@1']:.2f} | {m['hit@5']:.2f} | {m['mrr']:.2f} |")
     return "\n".join(rows)
@@ -200,6 +202,7 @@ def main() -> None:
     parser.add_argument("--raw-dir", default=str(ROOT / "data" / "raw"))
     parser.add_argument("--collection")
     parser.add_argument("--docs", nargs="+", help="ne garder que les questions de ces documents")
+    parser.add_argument("--ids", nargs="+", help="ne garder que ces questions (ex. g39 g40)")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--no-ocr", action="store_true", help="hors ligne : sans repli OCR")
     parser.add_argument("--only-validated", action="store_true")
@@ -211,6 +214,9 @@ def main() -> None:
     if args.docs:
         items = [i for i in items if i["expected_doc"] in args.docs]
         all_items = [i for i in all_items if i["expected_doc"] in args.docs]
+    if args.ids:
+        items = [i for i in items if i["id"] in args.ids]
+        all_items = [i for i in all_items if i["id"] in args.ids]
     validated = sum(1 for i in all_items if i.get("validated"))
     print(f"{len(items)} questions évaluées ({validated}/{len(all_items)} validées humainement)")
     result = run_offline(items, args) if args.offline else run_online(items, args)

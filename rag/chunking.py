@@ -105,7 +105,12 @@ def _fit_table(table: str, count_tokens: Callable[[str], int], max_tokens: int) 
         else:
             current.append(row)
     groups.append("\n".join(header + current))
-    return groups
+    # Une ligne (ou l'en-tête) trop longue à elle seule : repli sur le découpage texte.
+    fitted: list[str] = []
+    for group in groups:
+        too_long = count_tokens(group) > max_tokens
+        fitted.extend(_fit_text(group, count_tokens, max_tokens) if too_long else [group])
+    return fitted
 
 
 def enforce_token_limit(

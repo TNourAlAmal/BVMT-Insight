@@ -46,7 +46,7 @@ def main() -> None:
         items = [i for i in items if i["expected_doc"] in args.docs]
     embedder = Embedder(get_settings().embedding_model)
     print(f"{len(items)} questions, recherche dense seule, Top-5, niveau page\n")
-    print("| Collection | Hit@1 | Hit@5 | MRR |\n| :--- | :-: | :-: | :-: |")
+    print("| Collection | Hit@1 | Hit@5 | MRR@5 |\n| :--- | :-: | :-: | :-: |")
     for name in args.collections:
         m = evaluate_collection(name, items, embedder)
         print(f"| {name} | {m['hit@1']:.2f} | {m['hit@5']:.2f} | {m['mrr']:.2f} |")

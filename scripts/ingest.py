@@ -48,14 +48,25 @@ def collect_points(
     return points
 
 
+def token_limit_fit(embedder, enabled: bool = True):
+    """Fonction de redécoupage à la limite de tokens du modèle, ou None si désactivée."""
+    if not enabled:
+        return None
+    return lambda chunks: enforce_token_limit(
+        chunks, embedder.count_tokens, embedder.max_seq_length
+    )
+
+
 async def run(args: argparse.Namespace) -> None:
     cfg = get_settings()
     raw_dir = Path(args.raw_dir)
     raw_dir.mkdir(parents=True, exist_ok=True)
 
     embedder = await asyncio.to_thread(Embedder, cfg.embedding_model)
-    fit = None if args.no_token_limit else (
-        lambda chunks: enforce_token_limit(chunks, embedder.count_tokens, embedder.max_seq_length)
+    fit = token_limit_fit(embedder, enabled=not args.no_token_limit)
+    logger.info(
+        "Limite de tokens : %s (max_seq_length=%d)",
+        "désactivée (--no-token-limit)" if fit is None else "appliquée", embedder.max_seq_length,
     )
     # Parsing (CPU / disque) déporté hors de l'event loop
     points = await asyncio.to_thread(
@@ -100,7 +111,7 @@ async def run(args: argparse.Namespace) -> None:
         await client.close()
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     cfg = get_settings()
     p = argparse.ArgumentParser(description="Ingestion du corpus dans Qdrant")
     p.add_argument("--raw-dir", default="data/raw")
@@ -114,7 +125,7 @@ def parse_args() -> argparse.Namespace:
         "--no-token-limit", action="store_true",
         help="Ne pas redécouper les chunks qui dépassent max_seq_length (diagnostic)",
     )
-    return p.parse_args()
+    return p.parse_args(argv)
 
 
 if __name__ == "__main__":
