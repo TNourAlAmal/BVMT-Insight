@@ -6,7 +6,7 @@
 | :--- | :--- |
 | US-01 / US-02 / ingestion | Implémenté dans `scripts/ingest.py`, `rag/` et Docker Compose |
 | US-03 / retrieval hybride | Implémenté en PoC ; les objectifs sur 60 questions ne sont pas encore démontrés |
-| US-04 / US-05 | À construire dans `backend/` |
+| US-04 / US-05 | À construire dans `app/` |
 | US-06 | À construire dans `frontend/` |
 | US-07 | CI Ruff + Pytest présente ; la protection de branche GitHub doit être vérifiée |
 | US-08 | Docker Compose présent ; Dockerfile multi-stage absent |

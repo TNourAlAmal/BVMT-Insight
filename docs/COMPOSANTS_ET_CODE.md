@@ -48,7 +48,7 @@ data/raw/<categorie>/<societe>_<annee>.pdf
 ## 5. État d'avancement et reste à construire
 - **Implémenté :** parsing, chunking parent-document, tableaux dédiés, payload, embeddings, ingestion Qdrant, recherche dense, BM25, fusion RRF et reranker.
 - **PoC hybride disponible :** `app/services/rag_engine.py`, `rag/retrieval.py`, `rag/reranker.py` et `rag_hybrid_poc.py`.
-- **À construire :** `backend/` doit exposer les endpoints FastAPI, les schémas Pydantic v2 et le streaming SSE.
+- **À construire :** `app/` doit exposer les endpoints FastAPI, les schémas Pydantic v2 et le streaming SSE.
 - **À construire :** `frontend/` doit fournir la fenêtre de chat, les états idle/loading/error et le Source Drawer.
 
 ## 6. Questions probables en démo H3

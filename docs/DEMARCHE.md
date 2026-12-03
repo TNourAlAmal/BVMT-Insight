@@ -19,10 +19,10 @@ Question posée : *pour qui, pour quel problème, avec quelles données et quell
 | Tayssir Amira | Frontend | Interface utilisateur — à développer |
 
 ## État vérifié du projet
-- **Séance 1 — livrable cadrage :** la fiche de cadrage, le backlog MoSCoW, le pitch de 3 minutes et les règles Git sont présents dans `docs/`.
+- **Livrable de cadrage :** la fiche de cadrage, le backlog MoSCoW, le pitch de 3 minutes et les règles Git sont présents dans `docs/`.
 - **Ingestion et base vectorielle :** implémentés dans `scripts/ingest.py` et `rag/`, avec tests unitaires associés.
 - **Retrieval hybride :** le PoC dense + BM25/RRF + reranker est implémenté dans `app/`, `rag/` et `scripts/`.
-- **API et interface :** les dossiers `backend/` et `frontend/` restent des emplacements de départ ; aucun endpoint FastAPI ni écran React n'est livré actuellement.
+- **API et interface :** les dossiers `app/` (hors `app/services/`) et `frontend/` restent des emplacements de départ ; aucun endpoint FastAPI ni écran React n'est livré actuellement.
 
 ## Ingestion & base vectorielle
 Question posée : *comment transformer des PDF bruts en vecteurs interrogeables, de façon reproductible ?*
