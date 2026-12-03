@@ -102,13 +102,14 @@ def run_online(items: list[dict], args: argparse.Namespace) -> dict:
     engine.rerank("warmup", [{"id": "0", "content": "warmup"}], 1)  # charge le modèle une fois
     ranks: dict[str, list] = {m: [] for m in ("dense", "sparse", "rrf", "rerank")}
     stage_ms: dict[str, list[float]] = {s: [] for s in SLA_MS}
-    traps = []
+    traps, per_item = [], []
     for item in items:
         trace = engine.search_with_trace(item["question"], 5)
         ranks["dense"].append(first_rank(trace["dense"], item))
         ranks["sparse"].append(first_rank(trace["sparse"], item))
         ranks["rrf"].append(first_rank(trace["fused"], item))
         ranks["rerank"].append(first_rank(trace["final"], item))
+        per_item.append(item_row(item, trace, {m: r[-1] for m, r in ranks.items()}))
         for stage, value in trace["latencies_ms"].items():
             stage_ms[stage].append(value)
         if item.get("trap"):
@@ -119,7 +120,36 @@ def run_online(items: list[dict], args: argparse.Namespace) -> dict:
         "modes": {names[m]: summarize(r) for m, r in ranks.items()},
         "latencies": {s: v for s, v in stage_ms.items() if v},
         "traps": traps,
+        "per_item": per_item,
     }
+
+
+def item_row(item: dict, trace: dict, ranks: dict) -> dict:
+    """Détail d'une question : rang de la bonne page par mode et page renvoyée en tête."""
+    def top(hits: list[dict]) -> str:
+        return f"p.{hits[0]['page']}" if hits else "-"
+
+    return {
+        "id": item["id"], "question": item["question"], "expected_pages": item["expected_pages"],
+        "type": item.get("type"), "trap": bool(item.get("trap")), "ranks": ranks,
+        "top1": {"dense": top(trace["dense"]), "sparse": top(trace["sparse"]),
+                 "rrf": top(trace["fused"]), "rerank": top(trace["final"])},
+    }
+
+
+def per_item_table(rows: list[dict]) -> str:
+    """Rang de la bonne page (- = absente du Top-20, ou du Top-5 pour le reranker)."""
+    def cell(row: dict, mode: str) -> str:
+        rank = row["ranks"][mode]
+        return f"{rank if rank else '-'} ({row['top1'][mode]})"
+
+    lines = ["| Id | Type | Attendue | Dense | BM25 | RRF | Reranker |",
+             "| :-- | :-- | :-: | :-: | :-: | :-: | :-: |"]
+    for r in rows:
+        lines.append(f"| {r['id']} | {r['type']}{'*' if r['trap'] else ''} | "
+                     f"{r['expected_pages']} | " + " | ".join(
+                         cell(r, m) for m in ("dense", "sparse", "rrf", "rerank")) + " |")
+    return "\n".join(lines)
 
 
 def metrics_table(modes: dict) -> str:
@@ -207,6 +237,7 @@ def main() -> None:
     parser.add_argument("--no-ocr", action="store_true", help="hors ligne : sans repli OCR")
     parser.add_argument("--only-validated", action="store_true")
     parser.add_argument("--write-fiche", action="store_true")
+    parser.add_argument("--dump", help="écrit le détail par question (JSON)")
     args = parser.parse_args()
 
     items = load_golden(Path(args.golden), args.only_validated)
@@ -223,6 +254,12 @@ def main() -> None:
     print("\n" + metrics_table(result["modes"]))
     if result["latencies"]:
         print("\n" + latency_table(result["latencies"]))
+    if result.get("per_item"):
+        print("\nRang de la bonne page par mode (page renvoyée en tête), * = piège\n")
+        print(per_item_table(result["per_item"]))
+    if args.dump:
+        dump = {k: v for k, v in result.items() if k != "traps"}
+        Path(args.dump).write_text(json.dumps(dump, ensure_ascii=False, indent=2), "utf-8")
     if args.write_fiche and not args.offline:
         write_fiche(ROOT / "docs" / "fiche_evaluation_ia.md", result, len(items), validated)
 

@@ -40,3 +40,14 @@ def test_mrr_uses_the_same_top5_cutoff_for_every_mode():
     stats = summarize([7, None])
     assert stats["hit@5"] == 0 and stats["mrr"] == 0
     assert abs(summarize([5])["mrr"] - 0.2) < 1e-9
+
+
+def test_per_item_table_shows_rank_and_top_page_per_mode():
+    from scripts.evaluate_golden import item_row, per_item_table
+
+    item = {"id": "g9", "question": "Q", "expected_doc": "d", "expected_pages": [3],
+            "type": "tableau", "trap": True}
+    trace = {"dense": [{"page": 1}], "sparse": [{"page": 3}], "fused": [], "final": [{"page": 3}]}
+    row = item_row(item, trace, {"dense": None, "sparse": 1, "rrf": None, "rerank": 1})
+    table = per_item_table([row])
+    assert "| g9 | tableau* | [3] | - (p.1) | 1 (p.3) | - (-) | 1 (p.3) |" in table
