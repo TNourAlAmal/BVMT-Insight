@@ -23,6 +23,14 @@ def squash(text: str) -> str:
     return re.sub(r"\s+", " ", normalize_text(text)).strip()
 
 
+def find_pdf(item: dict, raw_dir: str) -> Path | None:
+    """Chemin explicite (`pdf`, relatif au dépôt) sinon recherche `<doc>.pdf` dans raw_dir."""
+    if item.get("pdf"):
+        path = ROOT / item["pdf"]
+        return path if path.exists() else None
+    return next(Path(raw_dir).rglob(f"{item['expected_doc']}.pdf"), None)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--golden", default=str(ROOT / "data" / "benchmark_golden.json"))
@@ -32,15 +40,19 @@ def main() -> None:
 
     golden_path = Path(args.golden)
     items = json.loads(golden_path.read_text("utf-8"))
-    pages_by_doc: dict[str, list] = {}
-    failures = 0
+    pages_by_pdf: dict[Path, list] = {}
+    failures = skipped = 0
     for item in items:
         doc = item["expected_doc"]
-        if doc not in pages_by_doc:
-            pdf = next(Path(args.raw_dir).rglob(f"{doc}.pdf"))
-            pages_by_doc[doc] = parse_pdf(pdf, enable_ocr=False)
+        pdf = find_pdf(item, args.raw_dir)
+        if pdf is None:
+            skipped += 1
+            print(f"IGNORÉ {item['id']} {doc} : PDF introuvable (non vérifié)")
+            continue
+        if pdf not in pages_by_pdf:
+            pages_by_pdf[pdf] = parse_pdf(pdf, enable_ocr=False)
         snippet = squash(item["answer_snippet"])
-        found = [p for p in pages_by_doc[doc] if snippet in squash(p.text)]
+        found = [p for p in pages_by_pdf[pdf] if snippet in squash(p.text)]
         status = "OK " if found else "ÉCHEC"
         failures += 0 if found else 1
         print(f"{status} {item['id']} {doc} pages={[p.page for p in found]} | {item['question']}")
@@ -53,7 +65,8 @@ def main() -> None:
         golden_path.write_text(json.dumps(items, ensure_ascii=False, indent=2), "utf-8")
         print(f"Fichier mis à jour : {golden_path}")
     validated = sum(1 for i in items if i.get("validated"))
-    print(f"{len(items)} triplets, {validated} validés humainement, {failures} échec(s)")
+    print(f"{len(items)} triplets, {validated} validés humainement, {failures} échec(s), "
+          f"{skipped} ignoré(s)")
     sys.exit(1 if failures else 0)
 
 

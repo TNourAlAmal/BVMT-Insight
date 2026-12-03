@@ -1,290 +1,848 @@
 [
   {
     "id": "g01",
-    "question": "Quel est le résultat net de la banque en 2023 par rapport à 2022 ?",
-    "ground_truth": "Le résultat net passe de 299,7 MD en 2022 à 331,4 MD en 2023.",
-    "answer_snippet": "Le Résultat Net passe de 299,7MD en 2022 à 331,4MD en 2023",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quel est le montant facturé par la SOPIAT en 2024 pour la mise à disposition d'un technicien supérieur dans le projet de réaménagement des agences selon le nouveau concept ?",
+    "ground_truth": "82.852 dinars hors TVA.",
+    "answer_snippet": "s’élève à 82.852 dinars hors TVA",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      31
+      1
     ],
     "reference_contexts": [
-      " 2.5.2 produit net bancaire le produit net bancaire enregistre une augmentation annuelle moyenne de 9,9% au cours des cinq dernieres annees pour s'etablir a 1396,9md a fin 2023. evolution du produit net bancaire (en md) 956,9 940,8 1 015,5 1 267,1 1 396,9 2019 2020 2021 2022 2023 2.5.3 resultat net le resultat net passe de 299,7md en 2022 a 331,4md en 2023. evolution du resultat net (en md) 333,0 281,8 266,8 299,7 331,4 2019 2020 2021 2022 2023"
+      "e, la sopiat refacture le cout global (salaire et avantages toutes charges comprises) avec une marge de 15%. les frais de deplacement de ce technicien sont pris en charge par la sopiat et sont rembourses par la biat a travers des notes de debours. le montant facture par la sopiat, au titre de 2024, s'eleve a 82.852 dinars hors tva. 3. la biat a conclu une convention de mise a disposition de personnel du 1er avril 2024 au 31 octobre 2024, pour une periode de sept mois renouvelable par tacite reconduction mensuelle. en vertu de cette convention, la biat met a la disposition de la sopiat deux architectes, directeurs de projets,"
     ],
+    "type": "texte",
     "lang": "fr",
-    "trap": false,
+    "trap": true,
     "validated": false
   },
   {
     "id": "g02",
-    "question": "Quel est le coefficient d'exploitation en 2023 ?",
-    "ground_truth": "Le coefficient d'exploitation s'établit à 40,4% contre 39,2% en 2022.",
-    "answer_snippet": "coefficient d’exploitation s’est établit à 40,4% contre 39,2% en 2022",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quelle est la charge constatée chez la BIAT en 2024 pour la convention de mise à disposition de personnel avec la SOPIAT portant sur la rénovation complète de deux projets ?",
+    "ground_truth": "731 603 dinars hors TVA.",
+    "answer_snippet": "731 603 dinars hors TVA",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      28
+      2
     ],
     "reference_contexts": [
-      "enregistrent une evolution maitrisee de 13,6% de l'annee 2023, en hausse de 10,6% par rapport a s'etablissant a 564,3 md. l'exercice ecoule (299,7md). evolution des frais evolution du resultat d'exploitation (en md) net (en md) 496,9 564,3 299,7 331,4 2022 2023 2022 2023 suite a cette evolution, le coefficient d'exploitation s'est etablit a 40,4% contre 39,2% en 2022."
+      "e de deux projets. par la suite, un nouvel avenant a ete signe pour renforcer l'equipe avec un autre ingenieur et un autre technicien superieur. en contrepartie, la sopiat refacture le cout global de chaque employe avec une marge de 15%. la charge constatee chez la biat, au titre de 2024, s'eleve a 731 603 dinars hors tva. 4. en vertu d'une convention conclue entre la biat et la sopiat, un ingenieur en electricite est mis a la disposition de la banque pour executer les fonctions necessaires dans le cadre des travaux de construction d'un projet immobilier a usage de bureaux. cette convention, qui est renouvelable par"
     ],
+    "type": "texte",
+    "lang": "fr",
+    "trap": true,
+    "validated": false
+  },
+  {
+    "id": "g03",
+    "question": "Quel est le montant total de la convention de gestion de fonds signée avec BIAT CAPITAL RISQUE au titre de l'investissement exonéré du résultat 2024 ?",
+    "ground_truth": "15 millions de dinars.",
+    "answer_snippet": "gestion de fonds d’un montant total de 15 millions de dinars",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      2
+    ],
+    "reference_contexts": [
+      "necessaires liees a un projet immobilier. le montant facture par la sopiat au titre de l'exercice 2024 est de a 32.922 dinars htva. biat capital risque 6. dans le cadre de l'investissement exonere au titre du resultat de l'exercice 2024, la biat et la biat capital risque ont signe une convention de gestion de fonds d'un montant total de 15 millions de dinars. la biat capital risque percoit a titre de remuneration une commission de gestion de : - 0,5% h.t par an sur les montants places et ce, pendant la periode de blocage ; - 1,75% h.t par an sur les montants investis, entre la date de liberation des fonds et la fin de la septieme annee qui suit celle d"
+    ],
+    "type": "texte",
     "lang": "fr",
     "trap": false,
     "validated": false
   },
   {
-    "id": "g03",
-    "question": "Quel est le ratio LCR de la banque ?",
-    "ground_truth": "Le ratio LCR est de 547,5%.",
-    "answer_snippet": "LCR de 547,5%",
-    "expected_doc": "rapport_annuel_2023",
-    "expected_pages": [
-      8
-    ],
-    "reference_contexts": [
-      " et des outils digitaux en constante 0,3 point par rapport a 2022; evolution. c'est ainsi que la banque a realise en 2023 des avancees remarquables au niveau de • un ratio credits / depots de 86,4% ; son programme de transformation digitale ; un programme qui commence a porter ses fruits • un ratio lcr de 547,5% ; particulierement en termes d'engagement client et d'innovation produit. • un taux de cdl a 6,8%, en hausse de 1,3 points par rapport a 2022 ; • une dimension financiere et operationnelle qui vise le developpement des activites financieres et • un taux de couverture des provisions de 71,7%, en des"
-    ],
-    "lang": "fr",
-    "trap": true,
-    "validated": false
-  },
-  {
     "id": "g04",
-    "question": "Quel est le taux de CDL en 2023 ?",
-    "ground_truth": "Le taux de CDL est de 6,8%, en hausse de 1,3 points par rapport à 2022.",
-    "answer_snippet": "taux de CDL à 6,8%",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quel taux d'intérêt s'applique à la convention de compte courant associé de 400 mD conclue avec la filiale SPT Salloum ?",
+    "ground_truth": "8%, pour une durée de 3 ans.",
+    "answer_snippet": "Le taux d’intérêt fixé s’élève à 8%",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      8
+      2
     ],
     "reference_contexts": [
-      " la banque a realise en 2023 des avancees remarquables au niveau de • un ratio credits / depots de 86,4% ; son programme de transformation digitale ; un programme qui commence a porter ses fruits • un ratio lcr de 547,5% ; particulierement en termes d'engagement client et d'innovation produit. • un taux de cdl a 6,8%, en hausse de 1,3 points par rapport a 2022 ; • une dimension financiere et operationnelle qui vise le developpement des activites financieres et • un taux de couverture des provisions de 71,7%, en des synergies entre filiales afin de consolider notre legere amelioration de 0,2 point par rapport a "
+      "ini. spt salloum 7. la biat a conclu une convention compte courant associe en vertu de laquelle elle met a la disposition de sa filiale spt salloum le montant de 400md pour une duree de 3 ans avec reglement de la totalite in fine (principal et interets) par le recours a une augmentation de capital. le taux d'interet fixe s'eleve a 8%. conformement a cette convention, l'augmentation de capital prevue aura lieu apres la tenue de l'assemblee generale ordinaire, 3 ans a partir de la date de l'assemblee generale ordinaire statuant sur les comptes de l'exercice clos au 31 decembre 2024. societe de promotion touristique « spt mohamed "
     ],
+    "type": "texte",
     "lang": "fr",
-    "trap": true,
+    "trap": false,
     "validated": false
   },
   {
     "id": "g05",
-    "question": "Quel est le ratio sensibilité / MNI ?",
-    "ground_truth": "Le ratio sensibilité / MNI est de 11,4%.",
-    "answer_snippet": "ratio sensibilité / MNI de 11,4%",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quel est le prix d'acquisition du stock de fournitures acheté à SPT MOHAMED V pour la rénovation de la piscine municipale du Belvédère ?",
+    "ground_truth": "11.573 dinars hors TVA.",
+    "answer_snippet": "prix d’acquisition est de 11.573 dinars",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      112
+      2
     ],
     "reference_contexts": [
-      "112 - rapport sur la gestion de la banque exercice 2023 - chapitre 10 sensibilite mni tnd : - le risque de liquidite : au 31/12/2023, la sensibilite mni, est de l'ordre de au 31/12/2023, la biat affiche un ratio de liquidite lcr 92,5 md avec un ratio sensibilite / mni de 11,4%, de 548%. sur la base des orientations 2024, l'objectif c'est de depuis aout 2021, le niveau du ratio lcr est reduire la sensibilite a un niveau de 86,8 md avec largement superieur a la limite inferieure exigee par ratio sensibilite / mni de 10%. la bct (100%). 800,00% 754% 669% 700,00% 600,00% 577"
+      "atuant sur les comptes de l'exercice clos au 31 decembre 2024. societe de promotion touristique « spt mohamed v » 8. la biat a conclu en 2024 avec la societe « spt mohamed v » une convention d'acquisition d'un stock de fournitures en gre, pour la renovation de la piscine municipale du belvedere. le prix d'acquisition est de 11.573 dinars h.tva."
     ],
+    "type": "texte",
     "lang": "fr",
     "trap": true,
     "validated": false
   },
   {
     "id": "g06",
-    "question": "Quel est le ratio de solvabilité de la banque en 2023 ?",
-    "ground_truth": "Le ratio de solvabilité est de 15,9 %.",
-    "answer_snippet": "ratio de solvabilité de 15,9 %",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quel montant des transferts de charges de la BIAT en 2024 se rapporte aux trois conventions de détachement avec Assurances BIAT ?",
+    "ground_truth": "1.036.421 dinars H.TVA.",
+    "answer_snippet": "s’élève à 1.036.421 dinars H.TVA",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      8
+      3
     ],
     "reference_contexts": [
-      "esse en 2022 ; de la banque, d'evoluer dans un environnement motivant et propice a la performance ; • un coefficient d'exploitation de 40,4% en hausse de 1,2 points par rapport a 2022 ; • une dimension systeme d'information qui offre aux collaborateurs et a la clientele les meilleurs outils de • un ratio de solvabilite de 15,9 % en amelioration de travail a la pointe, et des outils digitaux en constante 0,3 point par rapport a 2022; evolution. c'est ainsi que la banque a realise en 2023 des avancees remarquables au niveau de • un ratio credits / depots de 86,4% ; son programme de transformation digitale ; un programme qui "
+      "mis en detachement, et inclut une marge de 10% pour la gestion du dossier par la biat ainsi qu'une tva de 19%. le montant inscrit parmi les transferts de charges de la biat au titre de 2024, et se rapportant aux trois conventions de detachement precitees, conclues entre l'assurances biat et la biat s'eleve a 1.036.421 dinars h.tva. support et maintenance express « sme » (ex taamir) 12. la biat a conclu avec la societe support et maintenance express « sme » une convention de prestation de services avec date d'effet a partir du 1er avril 2024 pour une annee renouvelable par tacite reconduction dans les activites de transport e"
     ],
+    "type": "texte",
     "lang": "fr",
-    "trap": false,
+    "trap": true,
     "validated": false
   },
   {
     "id": "g07",
-    "question": "À combien s'élève le total bilan à fin décembre 2023 ?",
-    "ground_truth": "Le total bilan totalise 22 945 MD à fin décembre 2023.",
-    "answer_snippet": "total bilan totalise 22 945MD",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quelle est la charge constatée par la BIAT en 2024 pour la convention de transport et de déménagement avec la société SME ?",
+    "ground_truth": "96.189 dinars H.TVA.",
+    "answer_snippet": "est de 96.189 dinars H.TVA",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      29
+      3
     ],
     "reference_contexts": [
-      "chapitre 2 - rapport sur la gestion de la banque exercice 2023 - 29 = capitaux propres = total bilan les capitaux propres relatifs a l'exercice 2023 a fin decembre 2023, le total bilan totalise 22 945md s'etablissent a 2 082 md contre 1 957 md en 2022, soit contre 21 115md en 2022, soit un accroissement de une progression de 6,4%. 8,7%. evolution des capitaux evolution du total bilan propres (en md) (en md) 1 957 2 082 21 115 22 945 2022 2023 2022 2023"
+      "tion : o 1,5 dt en ht le kilometre ; o 188,500 dt par circuit journalier de groupe d'agences. - pour le transport et demenagement avec deux ressources en manutention o 1,5 dt en ht le kilometre ; o 377 dt en ht par demenagement journalier. la charge constatee par la biat au titre de l'exercice 2024 est de 96.189 dinars h.tva. 13. le 1er juin 2024, la biat a conclu une convention avec la sme, par laquelle elle a cede a cette societe deux vehicules usages pour un montant total de 66 000 dinars, reparti comme suit : 28 000 dt pour le premier vehicule et 38 000 dt pour le second, conformement aux valeurs d'expertise effect"
     ],
+    "type": "texte",
     "lang": "fr",
-    "trap": false,
+    "trap": true,
     "validated": false
   },
   {
     "id": "g08",
-    "question": "Quel est le montant des capitaux propres en 2023 ?",
-    "ground_truth": "Les capitaux propres s'établissent à 2 082 MD contre 1 957 MD en 2022.",
-    "answer_snippet": "2 082 MD contre 1 957 MD en 2022",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "À quel montant total la BIAT a-t-elle cédé deux véhicules usagés à la SME le 1er juin 2024 ?",
+    "ground_truth": "66 000 dinars (28 000 DT et 38 000 DT).",
+    "answer_snippet": "pour un montant total de 66 000 dinars",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      29
+      3
     ],
     "reference_contexts": [
-      "chapitre 2 - rapport sur la gestion de la banque exercice 2023 - 29 = capitaux propres = total bilan les capitaux propres relatifs a l'exercice 2023 a fin decembre 2023, le total bilan totalise 22 945md s'etablissent a 2 082 md contre 1 957 md en 2022, soit contre 21 115md en 2022, soit un accroissement de une progression de 6,4%. 8,7%. evolution des capitaux evolution du total bilan propres (en md) (en md) 1 957 2 082 21 115 22 945 2022 2023 2022 2023"
+      "tention o 1,5 dt en ht le kilometre ; o 377 dt en ht par demenagement journalier. la charge constatee par la biat au titre de l'exercice 2024 est de 96.189 dinars h.tva. 13. le 1er juin 2024, la biat a conclu une convention avec la sme, par laquelle elle a cede a cette societe deux vehicules usages pour un montant total de 66 000 dinars, reparti comme suit : 28 000 dt pour le premier vehicule et 38 000 dt pour le second, conformement aux valeurs d'expertise effectuees."
     ],
+    "type": "texte",
     "lang": "fr",
     "trap": false,
     "validated": false
   },
   {
     "id": "g09",
-    "question": "Quel est l'effectif de la banque au 31/12/2023 ?",
-    "ground_truth": "L'effectif s'est établi à 2 130 personnes.",
-    "answer_snippet": "l’effectif s’est établi à 2 130 personnes",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quelle rémunération est fixée pour la convention d'études sectorielles et de marchés avec PROSPERA HOLDING ?",
+    "ground_truth": "1.864.789 dinars H.TVA.",
+    "answer_snippet": "La rémunération est fixée à un montant 1.864.789 dinars H.TVA",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      99
+      4
     ],
     "reference_contexts": [
-      "chapitre 9 - rapport sur la gestion de la banque exercice 2023 - 99 9.1 indicateurs rh 9.1.1 evolution des effectifs 9.1.2 physionomie des effectifs au 31/12/2023, l'effectif s'est etabli a 2 130 personnes. en 2023, la repartition hommes-femmes est respectivement de 56% et 44% le ratio de productivite (effectif global/nombre d'agences) est de 10,44 en 2023 contre 9,63 en 2022. il est a signaler que l'effectif commercial a augmente physionomie des effectifs de 63 personnes en passant de 872 personnes "
+      "inars h.tva. prospera holding 15. la conclusion d'une convention de prestations de services entre la biat et la societe « prospera holding » en vertu de laquelle le prestataire fournit a la banque, des etudes sectorielles et de marches, des analyses de marche, de sa structure et de ses acteurs etc. la remuneration est fixee a un montant 1.864.789 dinars h.tva. ce montant peut etre revise annuellement et varier a la hausse ou a la baisse sous reserve de l'accord des deux parties ; ce montant peut etre revise annuellement et varier a la hausse ou a la baisse sous reserve de l'accord des deux parties. le montant de la charge constate en 2024 chez la biat e"
     ],
+    "type": "texte",
     "lang": "fr",
-    "trap": false,
+    "trap": true,
     "validated": false
   },
   {
     "id": "g10",
-    "question": "Quel est le dividende par action distribué ?",
-    "ground_truth": "Le dividende par action est de 6,000 dinars (contre 5,800 l'année précédente).",
-    "answer_snippet": "Dividende par action (en dinars) 6,000 5,800",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quelle enveloppe la BIAT alloue-t-elle à Prospera Holding pour l'émission ou la souscription de titres participatifs ?",
+    "ground_truth": "200 MDT.",
+    "answer_snippet": "La BIAT alloue une enveloppe de 200 MDT à Prospera Holding",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      87
+      4
     ],
     "reference_contexts": [
-      "mbre d'actions 35 700 000 35 700 000 * en millions de dinars 178,5 178,5 cours plus haut/ plus bas (en dinars) 99,990/85,2 89,95/ 57,80 cours de cloture (en dinars) 91,9 88,0 benefice consolide par action (en dinars) 10,045 8,751 p.e.r (cours de cloture / benefice consolide par action) 9,149 10,056 dividende par action (en dinars) 6,000 5,800 capitalisation boursiere (en md) 3 280,8 3 141,6"
+      " parties. le montant de la charge constate en 2024 chez la biat est de 1.864.789 dinars h.tva. 16. une convention cadre a ete conclue entre la biat et prospera holding pour l'emission ou la souscription de titres participatifs, dans le cadre du developpement de l'activite de capital investissement. la biat alloue une enveloppe de 200 mdt a prospera holding, sans recours a l'appel public a l'epargne. en contrepartie, la biat recoit une remuneration annuelle composee d'une avance fixe de 0,1% du nominal souscrit et d'un complement variable base sur le resultat avant impots de la societe emettrice, sans depasser 12% du nominal souscrit. cette remunerati"
     ],
+    "type": "texte",
     "lang": "fr",
     "trap": false,
     "validated": false
   },
   {
     "id": "g11",
-    "question": "Quel est le montant des dépôts de la banque ?",
-    "ground_truth": "Les dépôts atteignent 18 802 millions de dinars.",
-    "answer_snippet": "dépôts atteignant 18 802 millions de dinars",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "À quel montant l'avance en compte courant associés de la Société Tanit International a-t-elle été portée par l'avenant d'octobre 2024 ?",
+    "ground_truth": "1 590 mD (contre 750 mD initialement).",
+    "answer_snippet": "à 1 590mD",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      5
+      4
     ],
     "reference_contexts": [
-      "esultats ont ete rendus possibles grace a une politique prudente de gestion des risques, une gouvernance saine et visionnaire, ainsi qu'a l'engagement et l'expertise de ses collaborateurs. la banque a consolide son positionnement avec un produit net bancaire (pnb) de 1 397 millions de dinars et des depots atteignant 18 802 millions de dinars. les credits nets se sont eleves a 12 442 millions de dinars, incluant 3 979 millions de dinars pour les particuliers et 3 800 millions de dinars pour l'investissement des entreprises. en 2023, grace a une strategie commerciale specialisee par segment de clientele, la biat a pu continuer a accompag"
+      "uant toutes les avances et complements deja verses. la societe tanit international (sti) 17. en mai 2024, la societe tanit international (sti), filiale de la biat, a obtenu une avance en compte courant associes de 750md. en octobre 2024, un avenant a ete signe, augmentant le montant de cette avance a 1 590md. cette avance est accordee pour une duree de 21 mois a partir de sa liberation, avec un paiement prevu a la fin du premier semestre 2026. en cas de non-remboursement par la sti, il est possible de convertir l'avance en capital ou de renegocier les modalites. l'avance sera remuneree a partir de la d"
     ],
+    "type": "texte",
     "lang": "fr",
-    "trap": false,
+    "trap": true,
     "validated": false
   },
   {
     "id": "g12",
-    "question": "Quel est le montant des crédits nets ?",
-    "ground_truth": "Les crédits nets s'élèvent à 12 442 millions de dinars.",
-    "answer_snippet": "crédits nets se sont élevés à 12 442 millions de dinars",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quel est l'impact financier annuel du contrat de prestations IT Continues « RUN BIAT-BIAT IT 12/2024 » ?",
+    "ground_truth": "8.176.014 TTC.",
+    "answer_snippet": "L’impact financier annuel de ce contrat est de 8.176.014 TTC",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
       5
     ],
     "reference_contexts": [
-      "itique prudente de gestion des risques, une gouvernance saine et visionnaire, ainsi qu'a l'engagement et l'expertise de ses collaborateurs. la banque a consolide son positionnement avec un produit net bancaire (pnb) de 1 397 millions de dinars et des depots atteignant 18 802 millions de dinars. les credits nets se sont eleves a 12 442 millions de dinars, incluant 3 979 millions de dinars pour les particuliers et 3 800 millions de dinars pour l'investissement des entreprises. en 2023, grace a une strategie commerciale specialisee par segment de clientele, la biat a pu continuer a accompagner plus de 930 000 clients, renforcant ainsi leur confiance."
+      "cessives de cinq (5) ans sauf denonciation par l'une des parties. la convention porte sur : la gestion des incidents, le support, la prevention des interruptions de services, en parallele de l'adaptation continue des infrastructures pour repondre aux exigences reglementaires ou du secteur bancaire. l'impact financier annuel de ce contrat est de 8.176.014 ttc. la charge de l'exercice 2024 est de 527.264 dinars h.tva. b- un contrat de prestations de services it « build biat - biat it 12/2024 » a ete conclu entre la biat et la biat it en 2024. le contrat prend effet a compter du 1er decembre 2024 et s'etend jusqu'au 31 decembre 2025, sauf resiliation anti"
     ],
+    "type": "texte",
     "lang": "fr",
-    "trap": false,
+    "trap": true,
     "validated": false
   },
   {
     "id": "g13",
-    "question": "Quel est le résultat net consolidé du groupe ?",
-    "ground_truth": "Le résultat net consolidé est de 358,6 MD.",
-    "answer_snippet": "résultat net consolidé de 358,6MD",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quel est l'impact financier du contrat « BUILD BIAT - BIAT IT 12/2024 » ?",
+    "ground_truth": "23.678.501 TTC.",
+    "answer_snippet": "L’impact financier de ce contrat est de 23.678.501 TTC",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      8
+      5
     ],
     "reference_contexts": [
-      "8 - rapport annuel 2023 - mot du directeur general la charge du risque a baisse de 13,0% a 254,6md • un total bilan consolide de 23,7 milliards de dinars, (contre une hausse de +40,9% en 2022). en progression de 9,4% par rapport a 2022 ; compte tenu des elements precites, le resultat net • un resultat net consolide de 358,6md, en evolution de la banque a augmente de 31,8md ou +10,6% pour de 14,8% par rapport a 2022. atteindre 331,4md. ces realisations sont aussi le fruit d'une vision a fin 2023 le total bilan s'eleve ainsi a 22,9 milliards de strategique reflechie dont les contours sont multi dinars en accroissement de "
+      "ets d'infrastructure englobant aussi les volets reseaux et securite ainsi que les projets de monitoring it et le plan de continuite informatique a meme de garantir un fonctionnement optimal des differents systemes, sans interruption et en conformite avec les exigences de performance et de securite. l'impact financier de ce contrat est de 23.678.501 ttc. la biat it a facture au titre de cette convention un montant de 982.120 dinars h.tva au 31 decembre 2024. 20. une convention de continuite de relation de travail a ete conclue en 2024 entre la biat et la societe « biat innovation and technology « biat it », qui a pour objet de fixer les modalites "
     ],
+    "type": "texte",
     "lang": "fr",
-    "trap": false,
+    "trap": true,
     "validated": false
   },
   {
     "id": "g14",
-    "question": "Quelle est la capitalisation boursière de la banque ?",
-    "ground_truth": "La capitalisation boursière est de 3 280,8 MD (contre 3 141,6 MD).",
-    "answer_snippet": "Capitalisation boursière (en MD) 3 280,8 3 141,6",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quel est le loyer mensuel de la sous-location de l'immeuble « HEXAGONE » par BIAT IT à la BIAT ?",
+    "ground_truth": "69.000 dinars H.TVA.",
+    "answer_snippet": "loyer mensuel de 69.000 dinars H.TVA",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      87
+      5
     ],
     "reference_contexts": [
-      "lions de dinars 178,5 178,5 cours plus haut/ plus bas (en dinars) 99,990/85,2 89,95/ 57,80 cours de cloture (en dinars) 91,9 88,0 benefice consolide par action (en dinars) 10,045 8,751 p.e.r (cours de cloture / benefice consolide par action) 9,149 10,056 dividende par action (en dinars) 6,000 5,800 capitalisation boursiere (en md) 3 280,8 3 141,6"
+      "n de sous-location a ete conclue en 2024 entre la biat et la societe « biat innovation and technology « biat it », en vertu de laquelle, biat it sous-loue a la biat, tout l'immeuble denomme « hexagone » compose d'un sous-sol, d'un rdc et de quatre etages. la sous-location est consentie moyennant un loyer mensuel de 69.000 dinars h.tva. le montant facture au titre de l'annee 2024 est de 410.551 dinars en h.tva."
     ],
+    "type": "texte",
     "lang": "fr",
-    "trap": false,
+    "trap": true,
     "validated": false
   },
   {
     "id": "g15",
-    "question": "Quel est le total du bilan consolidé du groupe ?",
-    "ground_truth": "Le total du bilan consolidé est de 23,7 milliards de dinars.",
-    "answer_snippet": "total Bilan consolidé de 23,7 Milliards de dinars",
-    "expected_doc": "rapport_annuel_2023",
+    "question": "Quel est le prix de cession du lot de créances du fonds FCC BIAT-CREDIMMO 2 rétrocédé à la BIAT ?",
+    "ground_truth": "144.610,719 dinars.",
+    "answer_snippet": "144.610,719 Dinars",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      8
+      6
     ],
     "reference_contexts": [
-      "8 - rapport annuel 2023 - mot du directeur general la charge du risque a baisse de 13,0% a 254,6md • un total bilan consolide de 23,7 milliards de dinars, (contre une hausse de +40,9% en 2022). en progression de 9,4% par rapport a 2022 ; compte tenu des elements precites, le resultat net • un resultat net consolide de 358,6md, en evolution de la banque a augmente de 31,8md ou +10,6% pour de 14,8% par rapport a 2022. atteindre 331,4md. ces realisatio"
+      "clu, en 2024, une convention avec la societe « tunisie titrisation » aux termes de laquelle la societe de gestion (tunisie titrisation) retrocede a la biat qui accepte un lot de creances concernant neuf creances detenues par le fonds commun de creances « fcc biat-credimmo 2 » totalisant la somme de 144.610,719 dinars en principal et interets conventionnels. le prix de la cession a ete fixe d'un commun accord des deux parties a la somme de 144.610,719 dinars payable a la signature de la presente apres la deduction des montants avances par la biat qui s'elevent a 69.542,655 dinars. compagnie internationale arabe "
     ],
+    "type": "texte",
+    "lang": "fr",
+    "trap": true,
+    "validated": false
+  },
+  {
+    "id": "g16",
+    "question": "À quel prix les deux conventions de cession de créances bancaires de 42.164 KDT brut ont-elles été conclues avec la CIAR ?",
+    "ground_truth": "587 KDT.",
+    "answer_snippet": "moyennant le prix de 587 KDT",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      6,
+      64
+    ],
+    "reference_contexts": [
+      "es par la biat qui s'elevent a 69.542,655 dinars. compagnie internationale arabe de recouvrement « ciar » 24. la biat a conclu, en 2024, avec la compagnie internationale arabe de recouvrement « ciar », deux conventions de cession de creances bancaires portant sur un montant total brut de 42.164 kdt moyennant le prix de 587 kdt. b. operations realisees relatives a des conventions anterieures (autres que les remunerations des dirigeants) nous vous informons que l'execution des conventions suivantes, approuvees au cours des exercices anterieurs, s'est poursuivie au cours de l'exercice clos le 31 decembre 2024 : golf sousse "
+    ],
+    "type": "texte",
     "lang": "fr",
     "trap": false,
     "validated": false
   },
   {
-    "id": "g16",
-    "question": "ما هي القيمة الجملية لمبنى دار المحامي ؟",
-    "ground_truth": "1.815.425,256 د.ت",
-    "answer_snippet": "1.815.425,256",
-    "expected_doc": "rf",
-    "expected_pages": [
-      17
-    ],
-    "reference_contexts": [
-      ":وتتمثل في : ت.د 1.815.425,256:مبنى دار المحامي 1 مبلغا قدره 2020/05/31 ت وهي نفس القيمة المسجلة في السنة الفارطة نظرا لعدم القيام بلغت القيمة الجملية لدار المحامي الى حدود.د 1.815.425,256 .باية اشغال او تحسينات على المبنى :ت.د 2.271.780,287 مبنى نادي سكرة 2 مبلغا قدره، 2020/05/31 ت مع التوضيح ان هذا المبلغ لم تطرا عليه تغييرات "
-    ],
-    "lang": "ar",
-    "trap": true,
-    "validated": false
-  },
-  {
     "id": "g17",
-    "question": "ما هو مبلغ الأصول الجارية الأخرى ؟",
-    "ground_truth": "951.153,537 د.ت",
-    "answer_snippet": "951.153,537",
-    "expected_doc": "rf",
+    "question": "Quel montant a été inscrit parmi les produits de la BIAT en 2024 pour la location du parcours de golf à Golf Sousse Monastir ?",
+    "ground_truth": "60.775 dinars.",
+    "answer_snippet": "s’élève à 60.775 dinars",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
-      19
+      7,
+      63
     ],
     "reference_contexts": [
-      "ت.د 951.153,537 : الاصول الجارية االخرى :ت وتشتمل على.د665.708,805 :تسبقه على اشغال )1 ت مع العلم ان هذه التسبقة لم يقع عليها تغيير مقارنة بالسنة الفارطة.د 203.285,598 :داينون مختلفون )2 ت شااملت بنساابة كبيرة االعتمادات المالية الواجبة التسااديد للمحامين المتضااررين من جايحة.د 117.000,000 ت كورونا والتي بلغت ما ق"
+      "chapitre 13 - rapport annuel 2024 - 141 trimestriellement et d'avance a partir du 1er janvier 2020, et auquel sera appliquee une augmentation annuelle cumulative de 5% a partir du 1er janvier 2021. le montant inscrit parmi les produits de la biat, en 2024, s'eleve a 60.775 dinars. compagnie internationale arabe de recouvrement « ciar » 26. la biat a loue a la societe « ciar » pour usage de bureau administratif, le bureau situe au premier etage de l'immeuble sis a sfax harzallah. cette location est consentie et acceptee pour une periode de deux annees consecutives, commencan"
     ],
-    "lang": "ar",
-    "trap": true,
+    "type": "texte",
+    "lang": "fr",
+    "trap": false,
     "validated": false
   },
   {
     "id": "g18",
-    "question": "ما هو مبلغ أعباء الأعوان ؟",
-    "ground_truth": "1.032.920,033 د.ت",
-    "answer_snippet": "1.032.920,033",
-    "expected_doc": "rf",
+    "question": "À combien s'élèvent les jetons de présence bruts alloués par l'AGO pour l'exercice 2024 ?",
+    "ground_truth": "1 120 KDT.",
+    "answer_snippet": "à un montant brut de 1 120 KDT",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      26
+    ],
+    "reference_contexts": [
+      "il d'administration sont remuneres par des jetons de presence fixes par l'assemblee generale ordinaire du 26 avril 2024, ayant delegue le pouvoir au conseil d'administration d'en decider la repartition entre ses membres. les jetons de presence alloues par l'ago, pour l'exercice 2024, se sont eleves a un montant brut de 1 120 kdt. en outre, les administrateurs qui siegent a la delegation du conseil d'administration, au comite permanent d'audit interne, au comite executif de credit, au comite des risques et au comite de nomination et de remuneration, ont beneficie de remunerations brutes, au titre de l'exercice 2024, de 312 "
+    ],
+    "type": "texte",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g19",
+    "question": "Quelle rémunération brute les administrateurs siégeant aux comités ont-ils perçue au titre de l'exercice 2024 ?",
+    "ground_truth": "312 KDT (4 KDT par comité).",
+    "answer_snippet": "de 312 KDT (4 KDT par comité)",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      26
+    ],
+    "reference_contexts": [
+      "120 kdt. en outre, les administrateurs qui siegent a la delegation du conseil d'administration, au comite permanent d'audit interne, au comite executif de credit, au comite des risques et au comite de nomination et de remuneration, ont beneficie de remunerations brutes, au titre de l'exercice 2024, de 312 kdt (4 kdt par comite). ii. les obligations et engagements de la banque internationale arabe de tunisie envers ses dirigeants, tels qu'ils ressortent des etats financiers pour l'exercice clos le 31 decembre 2024, se resument comme suit (en kdt) : libelle directeur general ancien directeur general directeur general adjoin"
+    ],
+    "type": "texte",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g20",
+    "question": "Quel est le montant, l'encours FY24 et la charge FY24 HT du Fonds Industrie 2019-5 géré par BIAT CAPITAL RISQUE ?",
+    "ground_truth": "Montant 37 580 KDT, encours 37 580 KDT, charge 580.",
+    "answer_snippet": "Fonds Industrie 2019-5 37 580 37 580 580",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      10
+    ],
+    "reference_contexts": [
+      " 000 10 000 175 2 018 fonds regional 2019-4 10 000 10 000 175 2 018 fonds regional 2019-5 10 000 10 000 175 2 018 fonds industrie 2019-1 10 000 10 000 175 2 018 fonds industrie 2019-2 9 600 9 600 129 2 018 fonds industrie 2019-3 10 000 10 000 133 2 018 fonds industrie 2019-4 15 450 15 450 201 2 018 fonds industrie 2019-5 37 580 37 580 580 2 018 fonds industrie 2019-6 9 230 9 230 141 2 018 fonds industrie 2019-7 10 760 10 760 162 2 018 fonds industrie 2019-8 6 920 6 920 91 2 018 fonds industrie 2019-9 6 150 6 150 93 2 018 fonds industrie 2019-10 4 065 4 065 61 2 017 fonds industrie 2018-1 10 000 6 561 115 2 017 fonds industrie 2018-2"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": true,
+    "validated": false
+  },
+  {
+    "id": "g21",
+    "question": "Quel est le montant, l'encours FY24 et la charge FY24 HT du Fonds Régional 2017-3 ?",
+    "ground_truth": "Montant 40 000 KDT, encours 25 992 KDT, charge 455.",
+    "answer_snippet": "Fonds Régional 2017-3 40 000 25 992 455",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      11
+    ],
+    "reference_contexts": [
+      "ions de remuneration en kdt fy24 ht tion fy24 2 016 fg biat libre 2017-2 5 500 5 500 96 la biat capital risque percoit a titre de remuneration une commission de 2 016 fonds regional 2017-1 5 100 3 332 44 gestion de : 2 016 fonds regional 2017-2 4 750 3 103 41 -0,5% h.t par an sur les montants 2 016 fonds regional 2017-3 40 000 25 992 455 places et ce, pendant la periode de 2 015 fonds libre 2016-2 4 500 4 500 45 blocage ; 2 015 fonds regional 2016 5 000 4 425 44 -1,75% h.t par an sur les montants investis, entre la date de liberation des 2 015 fonds industrie 2016-1 5 000 4 017 36 fonds et la fin de la septieme annee 2 015 fonds in"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": true,
+    "validated": false
+  },
+  {
+    "id": "g22",
+    "question": "Quel est le total des actifs de la BIAT au 31/12/2024 ?",
+    "ground_truth": "24 996 225 milliers de dinars (22 944 526 en 2023).",
+    "answer_snippet": "Total des actifs 24 996 225 22 944 526",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      27
+    ],
+    "reference_contexts": [
+      "issements iii-2 4 640 155 4 673 638 bancaires et financiers creances sur la clientele iii-3 12 806 868 12 442 378 portefeuille-titres commercial iii-4 18 254 25 637 portefeuille d'investissement iii-5 6 118 411 4 649 470 valeurs immobilisees iii-6 397 449 338 203 autres actifs iii-7 548 611 484 381 total des actifs 24 996 225 22 944 526 passifs banque centrale et ccp iv-1 594 3 951 depots et avoirs des etablissements bancaires et financiers iv-2 406 106 543 666 depots et avoirs de la clientele iv-3 20 814 073 18 802 457 emprunts et ressources speciales iv-4 798 630 859 806 autres passifs iv-5 750 431 652 526 total des passifs 22 7"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g23",
+    "question": "Quel est le montant des dépôts et avoirs de la clientèle au 31/12/2024 ?",
+    "ground_truth": "20 814 073 milliers de dinars (18 802 457 en 2023).",
+    "answer_snippet": "Dépôts et avoirs de la clientèle IV-3 20 814 073 18 802 457",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      27
+    ],
+    "reference_contexts": [
+      "ortefeuille d'investissement iii-5 6 118 411 4 649 470 valeurs immobilisees iii-6 397 449 338 203 autres actifs iii-7 548 611 484 381 total des actifs 24 996 225 22 944 526 passifs banque centrale et ccp iv-1 594 3 951 depots et avoirs des etablissements bancaires et financiers iv-2 406 106 543 666 depots et avoirs de la clientele iv-3 20 814 073 18 802 457 emprunts et ressources speciales iv-4 798 630 859 806 autres passifs iv-5 750 431 652 526 total des passifs 22 769 834 20 862 406 capitaux propres capital 204 000 178 500 reserves 1 229 578 1 254 361 autres capitaux propres 3 3 resultats reportes 435 056 317 812 resultat de l'exercice 357 754 331 4"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g24",
+    "question": "Quel est le total des capitaux propres au 31/12/2024 ?",
+    "ground_truth": "2 226 391 milliers de dinars (2 082 120 en 2023).",
+    "answer_snippet": "Total des capitaux propres V 2 226 391 2 082 120",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      27
+    ],
+    "reference_contexts": [
+      "prunts et ressources speciales iv-4 798 630 859 806 autres passifs iv-5 750 431 652 526 total des passifs 22 769 834 20 862 406 capitaux propres capital 204 000 178 500 reserves 1 229 578 1 254 361 autres capitaux propres 3 3 resultats reportes 435 056 317 812 resultat de l'exercice 357 754 331 444 total des capitaux propres v 2 226 391 2 082 120 total des capitaux propres et passifs 24 996 225 22 944 526"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g25",
+    "question": "Quel est le Produit Net Bancaire de l'exercice 2024 par rapport à 2023 ?",
+    "ground_truth": "1 479 714 milliers de dinars contre 1 396 872.",
+    "answer_snippet": "Produit Net Bancaire 1 479 714 1 396 872",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
     "expected_pages": [
       29
     ],
     "reference_contexts": [
-      "ت.د 2.448,601 :شراء مواد تنظيف )6 ت.د 1.032.920,033 :اعباء االعوان- 2 نتيجة الزيادة 6% بالمدير االداري والمالي للهيية هذا باالضاااااااافة الى دفع جانب من العطل السااااااانوية المصااادق عليها في اخر اشااهر الهيية السااابقة وايضااا ارتفاع المصاااريف الخاصااة ارتفعت اجور هاته السنة مقارنة بالسنة الماضية بنسبة قدرها .المدير المالي واالداري وبعدم تعويض ا"
+      "ment vii-1-4 374 764 295 765 total des produits d'exploitation bancaire 2 326 623 2 156 458 charges d'exploitation bancaire interets encourus et charges assimilees vii-2-1 (843 062) (753 041) commissions encourues vii-2-2 (3 847) (6 545) total des charges d'exploitation bancaire (846 909) (759 586) produit net bancaire 1 479 714 1 396 872 dotations aux provisions et resultat des corrections de valeurs sur creances, hors bilan vii-3 (129 337) (235 779) et passif dotations aux provisions et resultat des corrections de valeurs sur portefeuille vii-4 (28 975) (18 783) d'investissement autres produits d'exploitation vii-5 12 773 12 692 f"
     ],
-    "lang": "ar",
+    "type": "tableau",
+    "lang": "fr",
     "trap": true,
     "validated": false
+  },
+  {
+    "id": "g26",
+    "question": "Quel est le résultat d'exploitation de l'exercice 2024 ?",
+    "ground_truth": "669 616 milliers de dinars (590 701 en 2023).",
+    "answer_snippet": "Résultat d’exploitation 669 616 590 701",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      29
+    ],
+    "reference_contexts": [
+      "portefeuille vii-4 (28 975) (18 783) d'investissement autres produits d'exploitation vii-5 12 773 12 692 frais de personnel vii-6 (358 106) (296 871) charges generales d'exploitation vii-7 (258 279) (219 753) dotations aux amortissements et aux provisions sur immobilisations vii-8 (48 174) (47 677) resultat d'exploitation 669 616 590 701 solde en gain/perte provenant des autres elements ordinaires vii-9 (2 716) - impot sur les benefices vii-10 (309 146) (259 257) resultat des activites ordinaires 357 754 331 444 solde en gain/perte provenant des autres elements extraordinaires - - resultat net de l'exercice 357 754 331 444 modifica"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": true,
+    "validated": false
+  },
+  {
+    "id": "g27",
+    "question": "Quel est le montant de l'impôt sur les bénéfices de l'exercice 2024 ?",
+    "ground_truth": "309 146 milliers de dinars (259 257 en 2023).",
+    "answer_snippet": "Impôt sur les bénéfices VII-10 (309 146) (259 257)",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      29
+    ],
+    "reference_contexts": [
+      "sonnel vii-6 (358 106) (296 871) charges generales d'exploitation vii-7 (258 279) (219 753) dotations aux amortissements et aux provisions sur immobilisations vii-8 (48 174) (47 677) resultat d'exploitation 669 616 590 701 solde en gain/perte provenant des autres elements ordinaires vii-9 (2 716) - impot sur les benefices vii-10 (309 146) (259 257) resultat des activites ordinaires 357 754 331 444 solde en gain/perte provenant des autres elements extraordinaires - - resultat net de l'exercice 357 754 331 444 modification comptable affectant le resultat reporte - - resultat net de l'exercice apres modifications comptables 357 754 331 444"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": true,
+    "validated": false
+  },
+  {
+    "id": "g28",
+    "question": "Quel est le montant des dividendes versés en 2024 d'après le tableau des flux de trésorerie ?",
+    "ground_truth": "214 200 milliers de dinars (207 060 en 2023).",
+    "answer_snippet": "Dividendes versés (214 200) (207 060)",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      30
+    ],
+    "reference_contexts": [
+      " 792) (379 781) acquisitions / cessions sur immobilisations (113 181) (117 660) flux de tresorerie net provenant des activites d'investissement (1 236 334) (200 079) activite de financement emission / remboursement d'emprunts (137 924) 14 134 augmentation / diminution ressources speciales 904 1 881 dividendes verses (214 200) (207 060) flux de tresorerie net provenant des activites de financement (351 220) (191 045) incidence des variations des taux de change sur les liquidites et equivalents ix-1 4 088 (66 982) de liquidites variation nette des liquidites et equivalents de liquidites au cours de 32 489 (16 011) l'exercice liquid"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g29",
+    "question": "Quel est le montant des créances douteuses brutes hors engagements par signature au 31/12/2024 ?",
+    "ground_truth": "1 156 789 milliers de dinars (1 062 326 en 2023).",
+    "answer_snippet": "Créances douteuses hors engagements par signature 1 156 789 1 062 326",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      39
+    ],
+    "reference_contexts": [
+      "5 767 12 465 287 valeurs non imputees 435 960 creances rattachees 127 729 126 262 interets percus d'avance (en moins) (50 582) (47 336) total 12 903 349 12 545 173 engagements par signature courants 3 162 614 2 807 743 total 16 065 963 15 352 916 (ii) creances douteuses brutes 31/12/2024 31/12/2023 creances douteuses hors engagements par signature 1 156 789 1 062 326 engagements par signature douteux 46 401 57 407 total 1 203 190 1 119 733 les provisions et agios reserves couvrant les creances classees du bilan qui ont ete constituees pour un montant de 843 416 md ont ete imputees sur le montant des creances classees sus mentionnees. les provisions constituees "
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": true,
+    "validated": false
+  },
+  {
+    "id": "g30",
+    "question": "Quel est le total du portefeuille d'investissement au 31/12/2024 selon la note III-5 ?",
+    "ground_truth": "6 118 411 milliers de dinars (4 649 470 en 2023).",
+    "answer_snippet": "Total Portefeuille d'investissement 6 118 411 4 649 470",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      42
+    ],
+    "reference_contexts": [
+      "res de placement. iii-5. portefeuille d'investissement 31/12/2024 31/12/2023 encours brut des titres d'investissement 6 034 237 4 632 028 creances rattachees sur titres d'investissements 175 063 93 221 provisions et agios reserves pour depreciation du portefeuille d'investissement (90 889) (75 779) total portefeuille d'investissement 6 118 411 4 649 470"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g31",
+    "question": "Quel est le montant des garanties reçues sous forme d'hypothèques au 31/12/2024 ?",
+    "ground_truth": "3 793 395 milliers de dinars.",
+    "answer_snippet": "Hypothèques 3 472 072 428 080 3 900 152 3 322 136 471 259 3 793 395",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      56
+    ],
+    "reference_contexts": [
+      "a clientele 4 631 725 4 702 169 total garanties recues 5 151 238 5 316 694 les garanties recues sont constituees au 31/12/2023 et au 31/12/2024 des elements suivants : actifs actifs actifs actifs 31/12/2023 31/12/2024 courants classes courants classes pod 115 155 2 000 117 155 124 569 2 257 126 826 hypotheques 3 472 072 428 080 3 900 152 3 322 136 471 259 3 793 395 depots 184 775 2 427 187 202 206 352 1 647 207 999 actifs financiers 469 474 19 571 489 045 476 614 17 453 494 067 assurance 41 - 41 21 - 21 garanties de l'etat 1 78 79 2 77 79 garanties des banques 562 963 1 421 564 384 360 672 1 421 362 093 fng 6 313 2 875 9 188 99 836 5 803 105 639 autres organi"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": true,
+    "validated": false
+  },
+  {
+    "id": "g32",
+    "question": "Quel est le montant des commissions sur prestations de services financiers en 2024 ?",
+    "ground_truth": "111 338 milliers de dinars (100 839 en 2023).",
+    "answer_snippet": "Commission sur prestations de services financiers 111 338 100 839",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      58
+    ],
+    "reference_contexts": [
+      "192 - rapport annuel 2024 - chapitre 13 vii-1-2. les commissions en produits 31/12/2024 31/12/2023 commission sur operations de change 2 655 3 191 commission sur engagements de financement 60 862 49 396 commission sur engagement de garantie 15 370 14 427 commission sur prestations de services financiers 111 338 100 839 commissions sur autres operations bancaires 90 459 92 658 total commissions (en produits) 280 684 260 511 vii-1-3. gains sur portefeuille titres commercial et operations financieres 31/12/2024 31/12/2023 revenus des titres de transaction (a) 2 269 2 274 revenus sur titres de placement 94 208 gains "
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g33",
+    "question": "Quel est le résultat de base par action en dinars pour 2024 ?",
+    "ground_truth": "8,768 dinars (9,284 en 2023).",
+    "answer_snippet": "Résultat de base par action en dinars 8,768 9,284",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      55
+    ],
+    "reference_contexts": [
+      "331 443 738 nombre d'actions ordinaires en circulation debut de la periode 35 700 000 35 700 000 augmentation de capital - actions gratuites 5 100 000 - nombre d'actions ordinaires en circulation fin de la periode 40 800 000 35 700 000 nombre d'actions ordinaires moyen pondere 40 800 000 35 700 000 resultat de base par action en dinars 8,768 9,284 note vi – etat des engagements hors bilan (les chiffres sont exprimes en md : milliers de dinars tunisiens) vi-1. cautions, avals et autres garanties donnees la ventilation des cautions, avals et autres garanties donnees par nature de relation se presente comme suit : entreprises entreprises co-ent"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g34",
+    "question": "À combien s'élève le stock de provisions collectives constituées par la banque au 31 décembre 2024 ?",
+    "ground_truth": "399,9 MD.",
+    "answer_snippet": "s’élève à 399,9 MD au 31 décembre 2024",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      32
+    ],
+    "reference_contexts": [
+      "ar un matelas de fonds propres et se preparer aux exigences des standards balois, la banque a procede a des ajustements des parametres relatifs au calcul de la provision collective (facteur d'ajustement et taux de provisionnement). ainsi, le stock de provisions collectives constituees par la banque s'eleve a 399,9 md au 31 decembre 2024. ii-4. les regles de classification et d'evaluation des titres et des revenus y afferents ii-4-1. portefeuille titres commercial et revenus y afferents ce portefeuille comprend les titres acquis avec l'intention de les ceder a court terme. il est compose des titres"
+    ],
+    "type": "note",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g35",
+    "question": "Quel est l'impact sur les revenus 2024 du traitement des demandes de réduction de taux liées à la loi n°2024-41 ?",
+    "ground_truth": "898 mD pour 2 737 crédits éligibles.",
+    "answer_snippet": "L’impact de leur traitement sur les revenus dudit exercice est de 898 mD",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      34
+    ],
+    "reference_contexts": [
+      "nt le 31 decembre 2024, et qui ont ete indument comptabilises parmi les produits de 2024 selon le taux d'interet initial de l'ancien echeancier, sont ajustes. ainsi, le volume des credits eligibles ayant fait l'objet de demandes de reduction de taux au cours de l'exercice 2024 est de 2 737 credits. l'impact de leur traitement sur les revenus dudit exercice est de 898 md. 2- en date du 26 decembre 2024, l'administration fiscale a communique a la biat un avis de verification approfondie des impots et taxes de la periode s'etendant du 1er janvier 2020 au 31 decembre 2023. les procedures liees a ce controle etant toujours en cours, l'impact definitif ne peut etre esti"
+    ],
+    "type": "note",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g36",
+    "question": "De combien les frais de personnel ont-ils augmenté entre 2023 et 2024 ?",
+    "ground_truth": "61 235 mD, soit 20,63%.",
+    "answer_snippet": "augmentation de 61 235 mD ou 20,63%",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      60
+    ],
+    "reference_contexts": [
+      ", enregistrant ainsi une augmentation de 81 md ou 0,64%. vii-6. frais de personnel cette rubrique, qui est composee principalement de salaires, des charges sociales et des autres charges de personnel, est passee entre decembre 2023 et decembre 2024 de 296 871 md a 358 106 md, enregistrant ainsi une augmentation de 61 235 md ou 20,63%. vii-7. charges generales d'exploitation l'augmentation de 38 526 md enregistree entre decembre 2023 et decembre 2024 resulte d'une diminution des frais d'exploitation non bancaires a concurrence de 4 925 md et d'une augmentation des autres charges generales d'exploitation a hauteur de 43 451 md. l"
+    ],
+    "type": "note",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g37",
+    "question": "Dans quelle proportion des actions gratuites ont-elles été attribuées lors de l'augmentation de capital décidée par l'AGE du 1er novembre 2024 ?",
+    "ground_truth": "Une action nouvelle gratuite pour sept actions anciennes.",
+    "answer_snippet": "à raison d’une (1) action nouvelle gratuite pour sept (7) actions anciennes",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      54
+    ],
+    "reference_contexts": [
+      "01 novembre 2024 a decide d'augmenter le capital social de la banque de 178.500 md a 204.000 md, par incorporation de reserves ordinaires d'un montant de 25.500 md et l'emission de 5.100.000 actions nouvelles, de valeur nominale de 5 dinars chacune, a attribuer gratuitement aux anciens actionnaires a raison d'une (1) action nouvelle gratuite pour sept (7) actions anciennes. en application des dispositions de l'article 19 de la loi n° 2013-54 du 30 decembre 2013 portant loi de finances pour la gestion 2014, les fonds propres distribuables en franchise de retenue s'elevent au 31/12/2024 a 47 097 md, et se detaillent comme suit : reserves soumis a un regime fiscal parti"
+    ],
+    "type": "note",
+    "lang": "fr",
+    "trap": false,
+    "validated": false
+  },
+  {
+    "id": "g38",
+    "question": "Quel est l'encours au 31/12/2024 de l'emprunt subordonné BIAT 2022-1 ?",
+    "ground_truth": "196.413 md.",
+    "answer_snippet": "L’encours au 31/12/2024 de cet emprunt est de 196.413 md",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      51
+    ],
+    "reference_contexts": [
+      ". - de l'emprunt subordonne biat 2021-1 : cet emprunt subordonne a ete mis en place en 2021 pour un montant de 100 550 md. l'encours au 31/12/2024 de cet emprunt est de 75.614 md - de l'emprunt subordonne biat 2022-1 : cet emprunt subordonne a ete mis en place en 2022 pour un montant de 200 000 md. l'encours au 31/12/2024 de cet emprunt est de 196.413 md - de l'emprunt subordonne biat 2022-2 : cet emprunt subordonne a ete mis en place en 2022 pour un montant de 150 000 md. l'encours au 31/12/2024 de cet emprunt est de 134.549 md - de l'emprunt subordonne biat 2023-1 : cet emprunt subordonne a ete mis en place en 2023 pour un montant de 150 000 md. "
+    ],
+    "type": "note",
+    "lang": "fr",
+    "trap": true,
+    "validated": false
+  },
+  {
+    "id": "g39",
+    "question": "Quelle est la valeur totale de tout ce que possède la banque à la clôture de l'exercice 2024 ?",
+    "ground_truth": "24 996 225 milliers de dinars (22 944 526 en 2023).",
+    "answer_snippet": "Total des actifs 24 996 225 22 944 526",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      27
+    ],
+    "reference_contexts": [
+      "issements iii-2 4 640 155 4 673 638 bancaires et financiers creances sur la clientele iii-3 12 806 868 12 442 378 portefeuille-titres commercial iii-4 18 254 25 637 portefeuille d'investissement iii-5 6 118 411 4 649 470 valeurs immobilisees iii-6 397 449 338 203 autres actifs iii-7 548 611 484 381 total des actifs 24 996 225 22 944 526 passifs banque centrale et ccp iv-1 594 3 951 depots et avoirs des etablissements bancaires et financiers iv-2 406 106 543 666 depots et avoirs de la clientele iv-3 20 814 073 18 802 457 emprunts et ressources speciales iv-4 798 630 859 806 autres passifs iv-5 750 431 652 526 total des passifs 22 7"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false,
+    "paraphrase_of": "g22",
+    "paraphrase": true
+  },
+  {
+    "id": "g40",
+    "question": "Quelle somme la banque a-t-elle distribuée à ses actionnaires durant 2024 ?",
+    "ground_truth": "214 200 milliers de dinars (207 060 en 2023).",
+    "answer_snippet": "Dividendes versés (214 200) (207 060)",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      30
+    ],
+    "reference_contexts": [
+      " 792) (379 781) acquisitions / cessions sur immobilisations (113 181) (117 660) flux de tresorerie net provenant des activites d'investissement (1 236 334) (200 079) activite de financement emission / remboursement d'emprunts (137 924) 14 134 augmentation / diminution ressources speciales 904 1 881 dividendes verses (214 200) (207 060) flux de tresorerie net provenant des activites de financement (351 220) (191 045) incidence des variations des taux de change sur les liquidites et equivalents ix-1 4 088 (66 982) de liquidites variation nette des liquidites et equivalents de liquidites au cours de 32 489 (16 011) l'exercice liquid"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false,
+    "paraphrase_of": "g28",
+    "paraphrase": true
+  },
+  {
+    "id": "g41",
+    "question": "Combien la banque paie-t-elle chaque mois pour occuper l'immeuble de plusieurs étages sous-loué par sa filiale informatique ?",
+    "ground_truth": "69.000 dinars H.TVA.",
+    "answer_snippet": "loyer mensuel de 69.000 dinars H.TVA",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      5
+    ],
+    "reference_contexts": [
+      "n de sous-location a ete conclue en 2024 entre la biat et la societe « biat innovation and technology « biat it », en vertu de laquelle, biat it sous-loue a la biat, tout l'immeuble denomme « hexagone » compose d'un sous-sol, d'un rdc et de quatre etages. la sous-location est consentie moyennant un loyer mensuel de 69.000 dinars h.tva. le montant facture au titre de l'annee 2024 est de 410.551 dinars en h.tva."
+    ],
+    "type": "texte",
+    "lang": "fr",
+    "trap": false,
+    "validated": false,
+    "paraphrase_of": "g14",
+    "paraphrase": true
+  },
+  {
+    "id": "g42",
+    "question": "Quelle enveloppe l'assemblée a-t-elle votée pour rémunérer la présence des membres du conseil en 2024 ?",
+    "ground_truth": "1 120 KDT.",
+    "answer_snippet": "à un montant brut de 1 120 KDT",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      26
+    ],
+    "reference_contexts": [
+      "il d'administration sont remuneres par des jetons de presence fixes par l'assemblee generale ordinaire du 26 avril 2024, ayant delegue le pouvoir au conseil d'administration d'en decider la repartition entre ses membres. les jetons de presence alloues par l'ago, pour l'exercice 2024, se sont eleves a un montant brut de 1 120 kdt. en outre, les administrateurs qui siegent a la delegation du conseil d'administration, au comite permanent d'audit interne, au comite executif de credit, au comite des risques et au comite de nomination et de remuneration, ont beneficie de remunerations brutes, au titre de l'exercice 2024, de 312 "
+    ],
+    "type": "texte",
+    "lang": "fr",
+    "trap": false,
+    "validated": false,
+    "paraphrase_of": "g18",
+    "paraphrase": true
+  },
+  {
+    "id": "g43",
+    "question": "Quel est le solde dégagé par l'activité bancaire après déduction des charges d'exploitation bancaire en 2024 ?",
+    "ground_truth": "1 479 714 milliers de dinars contre 1 396 872.",
+    "answer_snippet": "Produit Net Bancaire 1 479 714 1 396 872",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      29
+    ],
+    "reference_contexts": [
+      "ment vii-1-4 374 764 295 765 total des produits d'exploitation bancaire 2 326 623 2 156 458 charges d'exploitation bancaire interets encourus et charges assimilees vii-2-1 (843 062) (753 041) commissions encourues vii-2-2 (3 847) (6 545) total des charges d'exploitation bancaire (846 909) (759 586) produit net bancaire 1 479 714 1 396 872 dotations aux provisions et resultat des corrections de valeurs sur creances, hors bilan vii-3 (129 337) (235 779) et passif dotations aux provisions et resultat des corrections de valeurs sur portefeuille vii-4 (28 975) (18 783) d'investissement autres produits d'exploitation vii-5 12 773 12 692 f"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false,
+    "paraphrase_of": "g25",
+    "paraphrase": true
+  },
+  {
+    "id": "g44",
+    "question": "Quelle est la valeur des titres détenus durablement par la banque en fin d'année selon la note sur le portefeuille d'investissement ?",
+    "ground_truth": "6 118 411 milliers de dinars (4 649 470 en 2023).",
+    "answer_snippet": "Total Portefeuille d'investissement 6 118 411 4 649 470",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      42
+    ],
+    "reference_contexts": [
+      "res de placement. iii-5. portefeuille d'investissement 31/12/2024 31/12/2023 encours brut des titres d'investissement 6 034 237 4 632 028 creances rattachees sur titres d'investissements 175 063 93 221 provisions et agios reserves pour depreciation du portefeuille d'investissement (90 889) (75 779) total portefeuille d'investissement 6 118 411 4 649 470"
+    ],
+    "type": "tableau",
+    "lang": "fr",
+    "trap": false,
+    "validated": false,
+    "paraphrase_of": "g30",
+    "paraphrase": true
+  },
+  {
+    "id": "g45",
+    "question": "Quel stock de provisions la banque a-t-elle constitué pour couvrir les risques latents sur les engagements courants ?",
+    "ground_truth": "898 mD pour 2 737 crédits éligibles.",
+    "answer_snippet": "L’impact de leur traitement sur les revenus dudit exercice est de 898 mD",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      34
+    ],
+    "reference_contexts": [
+      "nt le 31 decembre 2024, et qui ont ete indument comptabilises parmi les produits de 2024 selon le taux d'interet initial de l'ancien echeancier, sont ajustes. ainsi, le volume des credits eligibles ayant fait l'objet de demandes de reduction de taux au cours de l'exercice 2024 est de 2 737 credits. l'impact de leur traitement sur les revenus dudit exercice est de 898 md. 2- en date du 26 decembre 2024, l'administration fiscale a communique a la biat un avis de verification approfondie des impots et taxes de la periode s'etendant du 1er janvier 2020 au 31 decembre 2023. les procedures liees a ce controle etant toujours en cours, l'impact definitif ne peut etre esti"
+    ],
+    "type": "note",
+    "lang": "fr",
+    "trap": false,
+    "validated": false,
+    "paraphrase_of": "g35",
+    "paraphrase": true
+  },
+  {
+    "id": "g46",
+    "question": "Combien reste-t-il à rembourser sur l'emprunt subordonné émis en 2022 pour 200 000 md ?",
+    "ground_truth": "196.413 md.",
+    "answer_snippet": "L’encours au 31/12/2024 de cet emprunt est de 196.413 md",
+    "expected_doc": "BIAT_2024",
+    "pdf": "data/raw_biat_136_200_test/BIAT_2024.pdf",
+    "expected_pages": [
+      51
+    ],
+    "reference_contexts": [
+      ". - de l'emprunt subordonne biat 2021-1 : cet emprunt subordonne a ete mis en place en 2021 pour un montant de 100 550 md. l'encours au 31/12/2024 de cet emprunt est de 75.614 md - de l'emprunt subordonne biat 2022-1 : cet emprunt subordonne a ete mis en place en 2022 pour un montant de 200 000 md. l'encours au 31/12/2024 de cet emprunt est de 196.413 md - de l'emprunt subordonne biat 2022-2 : cet emprunt subordonne a ete mis en place en 2022 pour un montant de 150 000 md. l'encours au 31/12/2024 de cet emprunt est de 134.549 md - de l'emprunt subordonne biat 2023-1 : cet emprunt subordonne a ete mis en place en 2023 pour un montant de 150 000 md. "
+    ],
+    "type": "note",
+    "lang": "fr",
+    "trap": false,
+    "validated": false,
+    "paraphrase_of": "g38",
+    "paraphrase": true
   }
 ]
