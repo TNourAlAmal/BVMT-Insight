@@ -1,0 +1,15 @@
+$ python scripts/benchmark_chunking.py --collections bvmt_c128_raw bvmt_c64 bvmt_c128 --docs BIAT_2024
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\dev\bvmt-insight\rag\embeddings.py:9: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self.model.get_sentence_embedding_dimension()
+46 questions, recherche dense seule, Top-5, niveau page
+
+| Collection | Hit@1 | Hit@5 | MRR@5 |
+| :--- | :-: | :-: | :-: |
+| bvmt_c128_raw | 0.65 | 0.93 | 0.77 |
+| bvmt_c64 | 0.67 | 0.89 | 0.76 |
+| bvmt_c128 | 0.65 | 0.93 | 0.77 |
+
+real	4m28.228s
+user	0m0.031s
+sys	0m0.015s

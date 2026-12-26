@@ -1,0 +1,1236 @@
+{
+  "modes": {
+    "Dense seul": {
+      "hit@1": 0.6521739130434783,
+      "hit@5": 0.9347826086956522,
+      "mrr": 0.7663043478260869
+    },
+    "BM25 seul": {
+      "hit@1": 0.7391304347826086,
+      "hit@5": 0.8913043478260869,
+      "mrr": 0.7887681159420289
+    },
+    "Hybride RRF": {
+      "hit@1": 0.7608695652173914,
+      "hit@5": 0.8913043478260869,
+      "mrr": 0.8123188405797102
+    },
+    "Hybride + reranker": {
+      "hit@1": 0.6956521739130435,
+      "hit@5": 0.8913043478260869,
+      "mrr": 0.7623188405797102
+    }
+  },
+  "latencies": {
+    "encode": [
+      18096.70210001059,
+      3189.573400071822,
+      1012.2682000510395,
+      678.2372000161558,
+      584.5633000135422,
+      1030.0444000167772,
+      4511.4308999618515,
+      4964.516900014132,
+      2922.1374000189826,
+      1077.1318998886272,
+      766.1543999565765,
+      542.3449000809342,
+      550.6857000291348,
+      786.4450999768451,
+      840.3505999594927,
+      1413.3680000668392,
+      851.48269997444,
+      599.9493999406695,
+      1573.848000029102,
+      689.7126000840217,
+      2401.099699898623,
+      1888.0644000601023,
+      653.0162999406457,
+      604.5894999988377,
+      689.5330999977887,
+      12761.987200006843,
+      9828.850199934095,
+      7982.035799999721,
+      2101.852699997835,
+      5062.143900082447,
+      7337.714400026016,
+      7328.542499919422,
+      7696.041099959984,
+      1419.1110999090597,
+      2297.466600080952,
+      39015.64309990499,
+      3917.6678999792784,
+      4981.590400100686,
+      4890.0484999176115,
+      5826.639699982479,
+      2882.70920002833,
+      5915.119900018908,
+      2316.4477000245824,
+      3111.2276000203565,
+      3131.2096000183374,
+      5286.838399944827
+    ],
+    "dense": [
+      1689.512399956584,
+      468.0768999969587,
+      201.393699971959,
+      174.55510003492236,
+      94.438900006935,
+      139.5504999672994,
+      4288.768400088884,
+      1792.696199961938,
+      161.10469994600862,
+      226.66360007133335,
+      149.0536000346765,
+      95.38220008835196,
+      78.19539995398372,
+      249.61100006476045,
+      56.98100000154227,
+      124.37919992953539,
+      161.93940001539886,
+      903.1107999617234,
+      218.14540005289018,
+      613.698499975726,
+      732.1282000048086,
+      489.58850000053644,
+      181.13489996176213,
+      210.53449995815754,
+      229.28850003518164,
+      1667.303099995479,
+      1541.7338000843301,
+      391.17960003204644,
+      1211.507000029087,
+      773.5401000827551,
+      568.2110000634566,
+      513.138800044544,
+      202.57950003724545,
+      279.89000000525266,
+      350.9838000172749,
+      518.8858000328764,
+      158.23880000971258,
+      144.4653000216931,
+      547.4091999931261,
+      197.41199992131442,
+      640.559200081043,
+      703.5734000382945,
+      117.11120000109076,
+      279.5176999643445,
+      276.65589994285256,
+      473.71590009424835
+    ],
+    "sparse": [
+      74.2278000107035,
+      24.76349996868521,
+      27.846100041642785,
+      18.270200002007186,
+      10.94299997203052,
+      6.544800009578466,
+      33.60259998589754,
+      94.96180003043264,
+      18.932800041511655,
+      8.402499952353537,
+      10.113200056366622,
+      8.195599890314043,
+      4.03439998626709,
+      7.331700064241886,
+      7.214499986730516,
+      13.047299929894507,
+      17.84310000948608,
+      521.114100003615,
+      19.630299997515976,
+      117.3200000775978,
+      35.199400037527084,
+      29.411999974399805,
+      11.489999946206808,
+      17.924899933859706,
+      16.3334000390023,
+      176.54150002636015,
+      52.849800093099475,
+      49.624099978245795,
+      334.7497000358999,
+      29.277199995703995,
+      41.916599962860346,
+      47.82460001297295,
+      419.21709990128875,
+      29.69559992197901,
+      33.18509995006025,
+      77.92019995395094,
+      110.00689992215484,
+      25.451599969528615,
+      36.69300000183284,
+      69.91189997643232,
+      53.166600060649216,
+      29.582399991340935,
+      21.959400037303567,
+      27.967500034719706,
+      22.985300049185753,
+      36.65809996891767
+    ],
+    "rrf": [
+      0.5773000884801149,
+      0.5274999421089888,
+      0.5233000265434384,
+      0.2750999992713332,
+      0.16089994460344315,
+      0.18620002083480358,
+      0.26110000908374786,
+      0.4240999696776271,
+      0.3936999710276723,
+      0.14889996964484453,
+      0.4507000558078289,
+      0.1916999462991953,
+      0.2774999011307955,
+      0.3640999784693122,
+      0.16680010594427586,
+      0.3163999645039439,
+      0.3355001099407673,
+      0.2728999825194478,
+      0.22689998149871826,
+      0.19179994706064463,
+      0.30649988912045956,
+      0.534699996933341,
+      0.658600009046495,
+      0.2463000128045678,
+      0.29969995375722647,
+      0.493600033223629,
+      0.5601999582722783,
+      0.3437000559642911,
+      0.6469999207183719,
+      0.2625000197440386,
+      1.30540004465729,
+      0.435299938544631,
+      33.698200015351176,
+      0.2117999829351902,
+      0.23239990696310997,
+      1.0525999823585153,
+      0.33760000951588154,
+      0.17530005425214767,
+      0.2500000409781933,
+      0.6686000851914287,
+      0.36180007737129927,
+      0.2845999551936984,
+      0.2082999562844634,
+      0.18649990670382977,
+      0.21780002862215042,
+      0.3263000398874283
+    ],
+    "rerank": [
+      11618.929799995385,
+      11557.540499954484,
+      24040.15219991561,
+      10375.695199938491,
+      9374.764999956824,
+      16823.39639996644,
+      13282.58569992613,
+      11169.811900006607,
+      9653.16690003965,
+      12967.156999977306,
+      12558.376800036058,
+      10037.781300023198,
+      10826.592500088736,
+      10145.294700050727,
+      20753.391800099052,
+      11660.348000004888,
+      10337.850700016133,
+      21466.70709992759,
+      18540.250699967146,
+      33111.59550002776,
+      27144.680200028233,
+      9598.503799992613,
+      21887.2881999705,
+      22945.268900017254,
+      24467.032799962908,
+      52877.753100008704,
+      39568.03269998636,
+      27131.01079990156,
+      29011.28490001429,
+      26244.054900016636,
+      43560.440499917604,
+      20587.04640006181,
+      12471.389299957082,
+      11436.827300000004,
+      20215.87690000888,
+      12548.018399975263,
+      15112.856899970211,
+      13164.030500105582,
+      29542.7138999803,
+      35085.27970011346,
+      15425.912100006826,
+      11142.226099967957,
+      20513.01130000502,
+      20028.77620002255,
+      11917.733400012366,
+      17034.0057000285
+    ]
+  },
+  "per_item": [
+    {
+      "id": "g01",
+      "question": "Quel est le montant facturé par la SOPIAT en 2024 pour la mise à disposition d'un technicien supérieur dans le projet de réaménagement des agences selon le nouveau concept ?",
+      "expected_pages": [
+        1
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 3,
+        "sparse": 1,
+        "rrf": 2,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.13",
+        "sparse": "p.1",
+        "rrf": "p.13",
+        "rerank": "p.1"
+      }
+    },
+    {
+      "id": "g02",
+      "question": "Quelle est la charge constatée chez la BIAT en 2024 pour la convention de mise à disposition de personnel avec la SOPIAT portant sur la rénovation complète de deux projets ?",
+      "expected_pages": [
+        2
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.2",
+        "sparse": "p.2",
+        "rrf": "p.2",
+        "rerank": "p.2"
+      }
+    },
+    {
+      "id": "g03",
+      "question": "Quel est le montant total de la convention de gestion de fonds signée avec BIAT CAPITAL RISQUE au titre de l'investissement exonéré du résultat 2024 ?",
+      "expected_pages": [
+        2
+      ],
+      "type": "texte",
+      "trap": false,
+      "ranks": {
+        "dense": 3,
+        "sparse": 1,
+        "rrf": 2,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.64",
+        "sparse": "p.2",
+        "rrf": "p.64",
+        "rerank": "p.2"
+      }
+    },
+    {
+      "id": "g04",
+      "question": "Quel taux d'intérêt s'applique à la convention de compte courant associé de 400 mD conclue avec la filiale SPT Salloum ?",
+      "expected_pages": [
+        2
+      ],
+      "type": "texte",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.2",
+        "sparse": "p.2",
+        "rrf": "p.2",
+        "rerank": "p.2"
+      }
+    },
+    {
+      "id": "g05",
+      "question": "Quel est le prix d'acquisition du stock de fournitures acheté à SPT MOHAMED V pour la rénovation de la piscine municipale du Belvédère ?",
+      "expected_pages": [
+        2
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.2",
+        "sparse": "p.2",
+        "rrf": "p.2",
+        "rerank": "p.2"
+      }
+    },
+    {
+      "id": "g06",
+      "question": "Quel montant des transferts de charges de la BIAT en 2024 se rapporte aux trois conventions de détachement avec Assurances BIAT ?",
+      "expected_pages": [
+        3
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 2
+      },
+      "top1": {
+        "dense": "p.3",
+        "sparse": "p.3",
+        "rrf": "p.3",
+        "rerank": "p.16"
+      }
+    },
+    {
+      "id": "g07",
+      "question": "Quelle est la charge constatée par la BIAT en 2024 pour la convention de transport et de déménagement avec la société SME ?",
+      "expected_pages": [
+        3
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 4
+      },
+      "top1": {
+        "dense": "p.3",
+        "sparse": "p.3",
+        "rrf": "p.3",
+        "rerank": "p.24"
+      }
+    },
+    {
+      "id": "g08",
+      "question": "À quel montant total la BIAT a-t-elle cédé deux véhicules usagés à la SME le 1er juin 2024 ?",
+      "expected_pages": [
+        3
+      ],
+      "type": "texte",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.3",
+        "sparse": "p.3",
+        "rrf": "p.3",
+        "rerank": "p.3"
+      }
+    },
+    {
+      "id": "g09",
+      "question": "Quelle rémunération est fixée pour la convention d'études sectorielles et de marchés avec PROSPERA HOLDING ?",
+      "expected_pages": [
+        4
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.4",
+        "sparse": "p.4",
+        "rrf": "p.4",
+        "rerank": "p.4"
+      }
+    },
+    {
+      "id": "g10",
+      "question": "Quelle enveloppe la BIAT alloue-t-elle à Prospera Holding pour l'émission ou la souscription de titres participatifs ?",
+      "expected_pages": [
+        4
+      ],
+      "type": "texte",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.4",
+        "sparse": "p.4",
+        "rrf": "p.4",
+        "rerank": "p.4"
+      }
+    },
+    {
+      "id": "g11",
+      "question": "À quel montant l'avance en compte courant associés de la Société Tanit International a-t-elle été portée par l'avenant d'octobre 2024 ?",
+      "expected_pages": [
+        4
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.4",
+        "sparse": "p.4",
+        "rrf": "p.4",
+        "rerank": "p.4"
+      }
+    },
+    {
+      "id": "g12",
+      "question": "Quel est l'impact financier annuel du contrat de prestations IT Continues « RUN BIAT-BIAT IT 12/2024 » ?",
+      "expected_pages": [
+        5
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.5",
+        "sparse": "p.5",
+        "rrf": "p.5",
+        "rerank": "p.5"
+      }
+    },
+    {
+      "id": "g13",
+      "question": "Quel est l'impact financier du contrat « BUILD BIAT - BIAT IT 12/2024 » ?",
+      "expected_pages": [
+        5
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.5",
+        "sparse": "p.5",
+        "rrf": "p.5",
+        "rerank": "p.5"
+      }
+    },
+    {
+      "id": "g14",
+      "question": "Quel est le loyer mensuel de la sous-location de l'immeuble « HEXAGONE » par BIAT IT à la BIAT ?",
+      "expected_pages": [
+        5
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.5",
+        "sparse": "p.5",
+        "rrf": "p.5",
+        "rerank": "p.5"
+      }
+    },
+    {
+      "id": "g15",
+      "question": "Quel est le prix de cession du lot de créances du fonds FCC BIAT-CREDIMMO 2 rétrocédé à la BIAT ?",
+      "expected_pages": [
+        6
+      ],
+      "type": "texte",
+      "trap": true,
+      "ranks": {
+        "dense": 2,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.21",
+        "sparse": "p.6",
+        "rrf": "p.6",
+        "rerank": "p.6"
+      }
+    },
+    {
+      "id": "g16",
+      "question": "À quel prix les deux conventions de cession de créances bancaires de 42.164 KDT brut ont-elles été conclues avec la CIAR ?",
+      "expected_pages": [
+        6,
+        64
+      ],
+      "type": "texte",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.6",
+        "sparse": "p.64",
+        "rrf": "p.6",
+        "rerank": "p.6"
+      }
+    },
+    {
+      "id": "g17",
+      "question": "Quel montant a été inscrit parmi les produits de la BIAT en 2024 pour la location du parcours de golf à Golf Sousse Monastir ?",
+      "expected_pages": [
+        7,
+        63
+      ],
+      "type": "texte",
+      "trap": false,
+      "ranks": {
+        "dense": 4,
+        "sparse": 3,
+        "rrf": 3,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.6",
+        "sparse": "p.62",
+        "rrf": "p.62",
+        "rerank": "p.63"
+      }
+    },
+    {
+      "id": "g18",
+      "question": "À combien s'élèvent les jetons de présence bruts alloués par l'AGO pour l'exercice 2024 ?",
+      "expected_pages": [
+        26
+      ],
+      "type": "texte",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.26",
+        "sparse": "p.26",
+        "rrf": "p.26",
+        "rerank": "p.26"
+      }
+    },
+    {
+      "id": "g19",
+      "question": "Quelle rémunération brute les administrateurs siégeant aux comités ont-ils perçue au titre de l'exercice 2024 ?",
+      "expected_pages": [
+        26
+      ],
+      "type": "texte",
+      "trap": false,
+      "ranks": {
+        "dense": 2,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 2
+      },
+      "top1": {
+        "dense": "p.25",
+        "sparse": "p.26",
+        "rrf": "p.26",
+        "rerank": "p.18"
+      }
+    },
+    {
+      "id": "g20",
+      "question": "Quel est le montant, l'encours FY24 et la charge FY24 HT du Fonds Industrie 2019-5 géré par BIAT CAPITAL RISQUE ?",
+      "expected_pages": [
+        10
+      ],
+      "type": "tableau",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 3,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.10",
+        "sparse": "p.12",
+        "rrf": "p.10",
+        "rerank": "p.10"
+      }
+    },
+    {
+      "id": "g21",
+      "question": "Quel est le montant, l'encours FY24 et la charge FY24 HT du Fonds Régional 2017-3 ?",
+      "expected_pages": [
+        11
+      ],
+      "type": "tableau",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.11",
+        "sparse": "p.11",
+        "rrf": "p.11",
+        "rerank": "p.11"
+      }
+    },
+    {
+      "id": "g22",
+      "question": "Quel est le total des actifs de la BIAT au 31/12/2024 ?",
+      "expected_pages": [
+        27
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": null,
+        "sparse": 3,
+        "rrf": 10,
+        "rerank": 5
+      },
+      "top1": {
+        "dense": "p.17",
+        "sparse": "p.47",
+        "rrf": "p.6",
+        "rerank": "p.21"
+      }
+    },
+    {
+      "id": "g23",
+      "question": "Quel est le montant des dépôts et avoirs de la clientèle au 31/12/2024 ?",
+      "expected_pages": [
+        27
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": 3,
+        "sparse": 8,
+        "rrf": 6,
+        "rerank": 5
+      },
+      "top1": {
+        "dense": "p.49",
+        "sparse": "p.48",
+        "rrf": "p.48",
+        "rerank": "p.62"
+      }
+    },
+    {
+      "id": "g24",
+      "question": "Quel est le total des capitaux propres au 31/12/2024 ?",
+      "expected_pages": [
+        27
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": 3,
+        "sparse": 2,
+        "rrf": 3,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.54",
+        "sparse": "p.54",
+        "rrf": "p.54",
+        "rerank": "p.27"
+      }
+    },
+    {
+      "id": "g25",
+      "question": "Quel est le Produit Net Bancaire de l'exercice 2024 par rapport à 2023 ?",
+      "expected_pages": [
+        29
+      ],
+      "type": "tableau",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.29",
+        "sparse": "p.29",
+        "rrf": "p.29",
+        "rerank": "p.29"
+      }
+    },
+    {
+      "id": "g26",
+      "question": "Quel est le résultat d'exploitation de l'exercice 2024 ?",
+      "expected_pages": [
+        29
+      ],
+      "type": "tableau",
+      "trap": true,
+      "ranks": {
+        "dense": 2,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 3
+      },
+      "top1": {
+        "dense": "p.55",
+        "sparse": "p.29",
+        "rrf": "p.29",
+        "rerank": "p.30"
+      }
+    },
+    {
+      "id": "g27",
+      "question": "Quel est le montant de l'impôt sur les bénéfices de l'exercice 2024 ?",
+      "expected_pages": [
+        29
+      ],
+      "type": "tableau",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 5,
+        "rrf": 1,
+        "rerank": null
+      },
+      "top1": {
+        "dense": "p.29",
+        "sparse": "p.61",
+        "rrf": "p.29",
+        "rerank": "p.61"
+      }
+    },
+    {
+      "id": "g28",
+      "question": "Quel est le montant des dividendes versés en 2024 d'après le tableau des flux de trésorerie ?",
+      "expected_pages": [
+        30
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": 3,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 2
+      },
+      "top1": {
+        "dense": "p.10",
+        "sparse": "p.30",
+        "rrf": "p.30",
+        "rerank": "p.43"
+      }
+    },
+    {
+      "id": "g29",
+      "question": "Quel est le montant des créances douteuses brutes hors engagements par signature au 31/12/2024 ?",
+      "expected_pages": [
+        39
+      ],
+      "type": "tableau",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.39",
+        "sparse": "p.39",
+        "rrf": "p.39",
+        "rerank": "p.39"
+      }
+    },
+    {
+      "id": "g30",
+      "question": "Quel est le total du portefeuille d'investissement au 31/12/2024 selon la note III-5 ?",
+      "expected_pages": [
+        42
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 3,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.42",
+        "sparse": "p.27",
+        "rrf": "p.42",
+        "rerank": "p.42"
+      }
+    },
+    {
+      "id": "g31",
+      "question": "Quel est le montant des garanties reçues sous forme d'hypothèques au 31/12/2024 ?",
+      "expected_pages": [
+        56
+      ],
+      "type": "tableau",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.56",
+        "sparse": "p.56",
+        "rrf": "p.56",
+        "rerank": "p.56"
+      }
+    },
+    {
+      "id": "g32",
+      "question": "Quel est le montant des commissions sur prestations de services financiers en 2024 ?",
+      "expected_pages": [
+        58
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.58",
+        "sparse": "p.58",
+        "rrf": "p.58",
+        "rerank": "p.58"
+      }
+    },
+    {
+      "id": "g33",
+      "question": "Quel est le résultat de base par action en dinars pour 2024 ?",
+      "expected_pages": [
+        55
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.55",
+        "sparse": "p.55",
+        "rrf": "p.55",
+        "rerank": "p.55"
+      }
+    },
+    {
+      "id": "g34",
+      "question": "À combien s'élève le stock de provisions collectives constituées par la banque au 31 décembre 2024 ?",
+      "expected_pages": [
+        32
+      ],
+      "type": "note",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.32",
+        "sparse": "p.32",
+        "rrf": "p.32",
+        "rerank": "p.32"
+      }
+    },
+    {
+      "id": "g35",
+      "question": "Quel est l'impact sur les revenus 2024 du traitement des demandes de réduction de taux liées à la loi n°2024-41 ?",
+      "expected_pages": [
+        34
+      ],
+      "type": "note",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.34",
+        "sparse": "p.34",
+        "rrf": "p.34",
+        "rerank": "p.34"
+      }
+    },
+    {
+      "id": "g36",
+      "question": "De combien les frais de personnel ont-ils augmenté entre 2023 et 2024 ?",
+      "expected_pages": [
+        60
+      ],
+      "type": "note",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.60",
+        "sparse": "p.60",
+        "rrf": "p.60",
+        "rerank": "p.60"
+      }
+    },
+    {
+      "id": "g37",
+      "question": "Dans quelle proportion des actions gratuites ont-elles été attribuées lors de l'augmentation de capital décidée par l'AGE du 1er novembre 2024 ?",
+      "expected_pages": [
+        54
+      ],
+      "type": "note",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 4,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.54",
+        "sparse": "p.55",
+        "rrf": "p.54",
+        "rerank": "p.54"
+      }
+    },
+    {
+      "id": "g38",
+      "question": "Quel est l'encours au 31/12/2024 de l'emprunt subordonné BIAT 2022-1 ?",
+      "expected_pages": [
+        51
+      ],
+      "type": "note",
+      "trap": true,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.51",
+        "sparse": "p.51",
+        "rrf": "p.51",
+        "rerank": "p.51"
+      }
+    },
+    {
+      "id": "g39",
+      "question": "Quelle est la valeur totale de tout ce que possède la banque à la clôture de l'exercice 2024 ?",
+      "expected_pages": [
+        27
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": 3,
+        "sparse": null,
+        "rrf": 5,
+        "rerank": null
+      },
+      "top1": {
+        "dense": "p.54",
+        "sparse": "p.33",
+        "rrf": "p.54",
+        "rerank": "p.54"
+      }
+    },
+    {
+      "id": "g40",
+      "question": "Quelle somme la banque a-t-elle distribuée à ses actionnaires durant 2024 ?",
+      "expected_pages": [
+        30
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": 6,
+        "sparse": null,
+        "rrf": 13,
+        "rerank": null
+      },
+      "top1": {
+        "dense": "p.54",
+        "sparse": "p.1",
+        "rrf": "p.54",
+        "rerank": "p.6"
+      }
+    },
+    {
+      "id": "g41",
+      "question": "Combien la banque paie-t-elle chaque mois pour occuper l'immeuble de plusieurs étages sous-loué par sa filiale informatique ?",
+      "expected_pages": [
+        5
+      ],
+      "type": "texte",
+      "trap": false,
+      "ranks": {
+        "dense": 2,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 4
+      },
+      "top1": {
+        "dense": "p.7",
+        "sparse": "p.5",
+        "rrf": "p.5",
+        "rerank": "p.45"
+      }
+    },
+    {
+      "id": "g42",
+      "question": "Quelle enveloppe l'assemblée a-t-elle votée pour rémunérer la présence des membres du conseil en 2024 ?",
+      "expected_pages": [
+        26
+      ],
+      "type": "texte",
+      "trap": false,
+      "ranks": {
+        "dense": 2,
+        "sparse": 1,
+        "rrf": 2,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.25",
+        "sparse": "p.26",
+        "rrf": "p.25",
+        "rerank": "p.26"
+      }
+    },
+    {
+      "id": "g43",
+      "question": "Quel est le solde dégagé par l'activité bancaire après déduction des charges d'exploitation bancaire en 2024 ?",
+      "expected_pages": [
+        29
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 3
+      },
+      "top1": {
+        "dense": "p.29",
+        "sparse": "p.29",
+        "rrf": "p.29",
+        "rerank": "p.58"
+      }
+    },
+    {
+      "id": "g44",
+      "question": "Quelle est la valeur des titres détenus durablement par la banque en fin d'année selon la note sur le portefeuille d'investissement ?",
+      "expected_pages": [
+        42
+      ],
+      "type": "tableau",
+      "trap": false,
+      "ranks": {
+        "dense": 2,
+        "sparse": null,
+        "rrf": 6,
+        "rerank": null
+      },
+      "top1": {
+        "dense": "p.33",
+        "sparse": "p.33",
+        "rrf": "p.33",
+        "rerank": "p.61"
+      }
+    },
+    {
+      "id": "g45",
+      "question": "Quel stock de provisions la banque a-t-elle constitué pour couvrir les risques latents sur les engagements courants ?",
+      "expected_pages": [
+        34
+      ],
+      "type": "note",
+      "trap": false,
+      "ranks": {
+        "dense": null,
+        "sparse": 18,
+        "rrf": null,
+        "rerank": null
+      },
+      "top1": {
+        "dense": "p.32",
+        "sparse": "p.32",
+        "rrf": "p.32",
+        "rerank": "p.32"
+      }
+    },
+    {
+      "id": "g46",
+      "question": "Combien reste-t-il à rembourser sur l'emprunt subordonné émis en 2022 pour 200 000 md ?",
+      "expected_pages": [
+        51
+      ],
+      "type": "note",
+      "trap": false,
+      "ranks": {
+        "dense": 1,
+        "sparse": 1,
+        "rrf": 1,
+        "rerank": 1
+      },
+      "top1": {
+        "dense": "p.51",
+        "sparse": "p.51",
+        "rrf": "p.51",
+        "rerank": "p.51"
+      }
+    }
+  ]
+}

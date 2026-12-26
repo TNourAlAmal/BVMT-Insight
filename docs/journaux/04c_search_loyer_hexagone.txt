@@ -1,0 +1,26 @@
+$ python scripts/search_test.py --collection bvmt_c128 --query loyer HEXAGONE
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\dev\bvmt-insight\rag\embeddings.py:9: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self.model.get_sentence_embedding_dimension()
+================================================================================
+TOP-5 | collection=bvmt_c128 | question : loyer HEXAGONE
+================================================================================
+
+[1] score=0.5216 | BIAT_2024.pdf p.5 | biat 2024 | text | fr
+de laquelle, BIAT IT sous-loue à la BIAT, tout l’immeuble dénommé « HEXAGONE » composé d’un sous-sol, d’un RDC et de quatre étages. La sous-location est consentie moyennant un loyer mensuel de 69.000 dinars H.TVA. Le montant facturé au titre de l’ann...
+
+[2] score=0.3874 | BIAT_2024.pdf p.12 | biat 2024 | text | fr
+vigueur....
+
+[3] score=0.3728 | BIAT_2024.pdf p.25 | biat 2024 | text | fr
+nature....
+
+[4] score=0.3670 | BIAT_2024.pdf p.63 | biat 2024 | text | fr
+2014 et finissant le 31 décembre 2015, renouvelable par tacite reconduction. Un avenant à ladite convention a été conclu, en 2020, en vertu duquel les deux parties ont convenu de réviser le montant du loyer du parcours du golf en le réduisant à un lo...
+
+[5] score=0.3629 | BIAT_2024.pdf p.6 | biat 2024 | text | fr
+parties ont convenu de réviser le montant du loyer du parcours du golf en le réduisant à un loyer annuel de 50.000 dinars hors TVA, payable...
+
+real	0m36.035s
+user	0m0.015s
+sys	0m0.031s

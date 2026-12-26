@@ -1,0 +1,172 @@
+$ python scripts/ingest.py --raw-dir data/raw_biat_136_200_test --collection bvmt_c128 --child-words 128 --overlap 16 --parent-words 512 --recreate
+2026-12-03 11:01:52,201 [INFO] No device provided, using cpu
+2026-12-03 11:01:53,167 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-m3 "HTTP/1.1 200 OK"
+2026-12-03 11:01:53,195 [INFO] Loading SentenceTransformer model from BAAI/bge-m3.
+2026-12-03 11:01:53,869 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-03 11:01:53,871 [WARNING] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-03 11:01:54,351 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-m3 "HTTP/1.1 200 OK"
+2026-12-03 11:01:54,818 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-m3/commits/main "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 9230.08it/s]
+2026-12-03 11:01:55,309 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-m3/discussions?p=0 "HTTP/1.1 200 OK"
+2026-12-03 11:01:56,008 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-m3/commits/refs%2Fpr%2F130 "HTTP/1.1 200 OK"
+2026-12-03 11:01:57,152 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-m3/resolve/refs%2Fpr%2F130/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-12-03 11:01:57,153 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-m3/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 11:01:57,699 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-m3/resolve/refs%2Fpr%2F130/model.safetensors "HTTP/1.1 302 Found"
+2026-12-03 11:01:57,700 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-m3/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 11:02:01,768 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-m3 "HTTP/1.1 200 OK"
+2026-12-03 11:02:02,184 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+C:\dev\bvmt-insight\rag\embeddings.py:9: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self.model.get_sentence_embedding_dimension()
+2026-12-03 11:02:02,204 [INFO] Limite de tokens : appliquée (max_seq_length=8192)
+2026-12-03 11:02:02,204 [INFO] 1 document(s) trouvé(s) dans data\raw_biat_136_200_test
+2026-12-03 11:02:16,039 [INFO] BIAT_2024.pdf -> 356 chunks
+2026-12-03 11:02:16,254 [INFO] Modèle BAAI/bge-m3 : dim=1024, max_seq_length=8192 tokens, 0/356 chunks (0.0%) dépassent la limite
+2026-12-03 11:02:16,882 [INFO] HTTP Request: GET http://localhost:6333/collections/bvmt_c128/exists "HTTP/1.1 200 OK"
+2026-12-03 11:02:16,884 [INFO] Suppression de la collection 'bvmt_c128' (--recreate)
+2026-12-03 11:02:17,746 [INFO] HTTP Request: DELETE http://localhost:6333/collections/bvmt_c128 "HTTP/1.1 200 OK"
+2026-12-03 11:02:18,490 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128 "HTTP/1.1 200 OK"
+2026-12-03 11:02:18,820 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/index?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:02:19,146 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/index?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:02:19,495 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/index?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:02:19,910 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/index?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:02:20,085 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/index?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:02:20,433 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/index?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:02:21,033 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/index?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:02:21,716 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/index?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:02:21,719 [INFO] Collection 'bvmt_c128' créée (dim=1024, Cosine, HNSW m=16 ef=100)
+2026-12-03 11:06:46,484 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/points?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:06:46,484 [INFO] Progression : 64 / 356
+2026-12-03 11:08:19,507 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/points?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:08:19,519 [INFO] Progression : 128 / 356
+2026-12-03 11:11:12,553 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/points?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:11:12,569 [INFO] Progression : 192 / 356
+2026-12-03 11:14:54,375 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/points?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:14:54,390 [INFO] Progression : 256 / 356
+2026-12-03 11:17:40,753 [INFO] HTTP Request: PUT http://localhost:6333/collections/bvmt_c128/points?wait=true "HTTP/1.1 200 OK"
+2026-12-03 11:17:40,763 [INFO] Progression : 320 / 356
+Traceback (most recent call last):
+  File "c:\dev\bvmt-insight\scripts\ingest.py", line 132, in <module>
+    asyncio.run(run(parse_args()))
+  File "C:\Users\noura\AppData\Local\Python\pythoncore-3.12-64\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\noura\AppData\Local\Python\pythoncore-3.12-64\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\noura\AppData\Local\Python\pythoncore-3.12-64\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "c:\dev\bvmt-insight\scripts\ingest.py", line 99, in run
+    vectors = await asyncio.to_thread(embedder.encode, [b[1] for b in batch])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\noura\AppData\Local\Python\pythoncore-3.12-64\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\noura\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\rag\embeddings.py", line 13, in encode
+    vectors = self.model.encode(texts, show_progress_bar=False, normalize_embeddings=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 158, in inference_mode
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\sentence_transformers\util\decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 909, in encode
+    all_embeddings = self._inference(inputs, device=device, **inference_kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 158, in inference_mode
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 977, in _inference
+    out_features = self(features, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\sentence_transformers\base\model.py", line 642, in forward
+    input = module(input, **module_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 1692, in forward
+    model_output = model_method(**filtered_kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\utils\generic.py", line 1186, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\utils\output_capturing.py", line 361, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\utils\deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\models\xlm_roberta\modeling_xlm_roberta.py", line 639, in forward
+    encoder_outputs = self.encoder(
+                      ^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\utils\deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\models\xlm_roberta\modeling_xlm_roberta.py", line 532, in forward
+    hidden_states = layer_module(
+                    ^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\utils\deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\models\xlm_roberta\modeling_xlm_roberta.py", line 456, in forward
+    layer_output = apply_chunking_to_forward(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\pytorch_utils.py", line 199, in apply_chunking_to_forward
+    return forward_fn(*input_tensors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\models\xlm_roberta\modeling_xlm_roberta.py", line 462, in feed_forward_chunk
+    intermediate_output = self.intermediate(attention_output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\models\xlm_roberta\modeling_xlm_roberta.py", line 383, in forward
+    hidden_states = self.intermediate_act_fn(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\bvmt-insight\.venv\Lib\site-packages\transformers\activations.py", line 89, in forward
+    return self.act(input)
+           ^^^^^^^^^^^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 588775424 bytes.
+
+real	16m38.102s
+user	0m0.031s
+sys	0m0.031s
