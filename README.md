@@ -115,7 +115,9 @@ Elles sont lues depuis `.env` ; les valeurs d'exemple sont dans [`.env.example`]
 ruff check . && python scripts/check_async.py && pytest -q --cov=app
 python scripts/bench_stream.py                 # TTFB/TTFT/latence réels (API lancée)
 python scripts/bench_stream.py --concurrent 10
+python scripts/e2e_smoke.py                    # test E2E asynchrone contre la vraie pile
 ```
+La CI GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) lance deux jobs : backend (ruff, contrôle async, pytest avec couverture ≥ 80 %) et frontend (`npm ci`, typecheck, Vitest, build).
 
 ## Frontend (React + TypeScript)
 ```bash
