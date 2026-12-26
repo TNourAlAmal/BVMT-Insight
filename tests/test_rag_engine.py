@@ -87,3 +87,17 @@ def test_context_token_budget_uses_parent_text():
     hits = [{"content": "a" * 40, "parent_content": "b" * 400}]
     assert HybridRAGEngine.estimate_context_tokens(hits) == 100
     assert HybridRAGEngine.estimate_context_tokens(hits, use_parent=False) == 10
+
+
+async def test_query_rag_streams_sources_then_tokens_then_done():
+    from app.services.rag_engine import query_rag
+    from tests.fakes import FakeEngine, ScriptedLLM
+
+    engine, llm = FakeEngine(), ScriptedLLM()
+    events = [e async for e in query_rag("Résultat net 2024 ?", engine=engine, llm=llm, top_k=1)]
+    assert [e["type"] for e in events] == ["sources"] + ["token"] * 5 + ["done"]
+    assert events[0]["sources"][0]["page"] == 29 and "rerank" in events[0]["latencies_ms"]
+    assert "".join(e["content"] for e in events if e["type"] == "token").endswith("p. 29]")
+    assert events[-1]["ttft_ms"] is not None
+    assert engine.calls == [("Résultat net 2024 ?", 1, None, 20)]
+    assert "BIAT_2024.pdf, p. 29" in llm.calls[0][1]  # le contexte cité est fourni au LLM
