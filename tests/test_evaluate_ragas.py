@@ -77,3 +77,22 @@ def test_mean_ignores_undefined_values_and_table_marks_them():
     table = er.results_table([{"id": "g1", "faithfulness": None, "answer_relevance": 0.9,
                                "context_recall": 1.0}])
     assert "n/d" in table and "**Moyenne**" in table
+
+
+def test_ollama_is_keyless_and_judge_requests_json():
+    import httpx
+
+    assert er.missing_key("ollama") is None
+    seen = []
+
+    def handler(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json={"message": {"content": '{"claims": []}'}})
+
+    client = httpx.Client(base_url="http://ollama", transport=httpx.MockTransport(handler))
+    judge = er.ollama_llm("qwen2.5:3b", "http://ollama", json_mode=True, client=client)
+    assert er.faithfulness(judge, er.REFUSAL, "ctx") is None
+    assert seen[0]["format"] == "json" and seen[0]["stream"] is False
+    gen = er.ollama_llm("qwen2.5:3b", "http://ollama", client=client)
+    gen("s", "u")
+    assert "format" not in seen[1]

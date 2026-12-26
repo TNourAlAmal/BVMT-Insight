@@ -11,15 +11,19 @@ Les métriques suivent les définitions de Ragas (implémentation locale, sans l
   - Context Recall   = phrases de la réponse de référence attribuables aux extraits / phrases
 
 Configuration (.env) :
-  LLM_PROVIDER            anthropic | openai | mistral (générateur)
-  LLM_MODEL               modèle du générateur (défaut anthropic : claude-opus-5-5 ;
-                          obligatoire pour openai et mistral)
+  LLM_PROVIDER            anthropic | openai | mistral | ollama (générateur)
+  LLM_MODEL               modèle du générateur (défaut anthropic : claude-opus-5-5,
+                          ollama : llama3.2:3b ; obligatoire pour openai et mistral)
+  OLLAMA_BASE_URL         serveur Ollama local (défaut http://localhost:11434), sans clé
   RAGAS_JUDGE_PROVIDER    fournisseur du juge (défaut : LLM_PROVIDER)
   RAGAS_JUDGE_MODEL       modèle du juge (défaut : LLM_MODEL)
   RAGAS_EMBEDDING_MODEL   embeddings d'Answer Relevance (défaut : EMBEDDING_MODEL_NAME)
   ANTHROPIC_API_KEY / OPENAI_API_KEY / MISTRAL_API_KEY
 
-Sans clé, le script s'arrête sans rien calculer (« non mesuré, aucune clé LLM »).
+Sans clé, le script s'arrête sans rien calculer (« non mesuré, aucune clé LLM »). Avec Ollama,
+aucune clé n'est nécessaire. Limite à connaître : si le juge est le même petit modèle local que le
+générateur, il s'évalue lui-même (biais d'auto-évaluation) ; ses notes doivent être contrôlées à
+la main sur un échantillon avant d'être citées.
   python scripts/evaluate_ragas.py --collection bvmt_c128 --n 5
   python scripts/evaluate_ragas.py --collection bvmt_c128 --ids g14 g20 g25 g38 g41
 """
@@ -36,13 +40,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app.services.llm import format_contexts  # noqa: E402  (partagé avec l'API)
 from rag.config import get_settings  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 LLM = Callable[[str, str], str]  # (system, user) -> texte
 KEY_ENV = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY",
            "mistral": "MISTRAL_API_KEY"}
-DEFAULT_MODEL = {"anthropic": "claude-opus-5-5"}
+KEYLESS = {"ollama"}  # LLM local : aucune clé
+DEFAULT_MODEL = {"anthropic": "claude-opus-5-5", "ollama": "llama3.2:3b"}
 REFUSAL = "Le corpus ne permet pas de conclure."
 
 GENERATION_SYSTEM = f"""Tu es un analyste financier qui répond en français.
@@ -99,16 +105,6 @@ def cosine(a: list[float], b: list[float]) -> float:
     dot = sum(x * y for x, y in zip(a, b, strict=True))
     norm = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))
     return dot / norm if norm else 0.0
-
-
-def format_contexts(hits: list[dict]) -> str:
-    """Extraits numérotés avec leur source ; le parent (contexte large) est envoyé au LLM."""
-    blocks = []
-    for i, hit in enumerate(hits, start=1):
-        text = hit.get("parent_content") or hit.get("content") or ""
-        blocks.append(f"[{i}] [{hit.get('source') or hit.get('doc_id')}, p. {hit.get('page')}]\n"
-                      f"{text}")
-    return "\n\n".join(blocks)
 
 
 # --------------------------------------------------------------------------- métriques
@@ -173,17 +169,43 @@ def mean(values: list[float | None]) -> float | None:
 # --------------------------------------------------------------------------- fournisseurs
 def missing_key(provider: str) -> str | None:
     """Nom de la variable de clé absente pour ce fournisseur, ou None si elle est renseignée."""
+    if provider in KEYLESS:
+        return None
     env = KEY_ENV.get(provider)
     if env is None:
-        raise ValueError(f"Fournisseur inconnu : {provider} (attendu : {', '.join(KEY_ENV)})")
+        known = ", ".join([*KEY_ENV, *KEYLESS])
+        raise ValueError(f"Fournisseur inconnu : {provider} (attendu : {known})")
     return None if os.getenv(env, "").strip() else env
 
 
-def make_llm(provider: str, model: str | None) -> LLM:
-    """Client du SDK officiel de chaque fournisseur (import à la demande)."""
+def ollama_llm(model: str, base_url: str, json_mode: bool = False, client=None) -> LLM:
+    """Appel non streamé à Ollama (/api/chat). `json_mode` force une sortie JSON (juge)."""
+    if client is None:
+        import httpx
+
+        client = httpx.Client(base_url=base_url, timeout=httpx.Timeout(10.0, read=None))
+
+    def call(system: str, user: str) -> str:
+        payload = {"model": model, "stream": False, "options": {"temperature": 0},
+                   "messages": [{"role": "system", "content": system},
+                                {"role": "user", "content": user}]}
+        if json_mode:
+            payload["format"] = "json"
+        response = client.post("/api/chat", json=payload)
+        response.raise_for_status()
+        return response.json()["message"]["content"]
+
+    return call
+
+
+def make_llm(provider: str, model: str | None, json_mode: bool = False) -> LLM:
+    """Client du SDK officiel de chaque fournisseur (import à la demande), ou Ollama local."""
     model = model or DEFAULT_MODEL.get(provider)
     if not model:
         raise ValueError(f"LLM_MODEL (ou RAGAS_JUDGE_MODEL) est obligatoire pour {provider}")
+    if provider == "ollama":
+        return ollama_llm(model, os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
+                          json_mode)
     if provider == "anthropic":
         import anthropic
 
@@ -259,6 +281,9 @@ def main() -> None:
     parser.add_argument("--out", default=str(ROOT / "docs" / "journaux" / "ragas_results.json"))
     args = parser.parse_args()
 
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env")
     provider = os.getenv("LLM_PROVIDER", "anthropic").lower()
     judge_provider = os.getenv("RAGAS_JUDGE_PROVIDER", provider).lower()
     missing = {p: missing_key(p) for p in {provider, judge_provider}}
@@ -267,21 +292,36 @@ def main() -> None:
         print(f"Ragas : non mesuré, aucune clé LLM ({', '.join(missing)} vide dans .env).")
         sys.exit(2)
 
+    import gc
+
     from app.services.rag_engine import HybridRAGEngine
-    from rag.embeddings import Embedder
 
     items = json.loads(Path(args.golden).read_text("utf-8"))
     items = [i for i in items if i["id"] in args.ids] if args.ids else items[: args.n]
     llm = make_llm(provider, os.getenv("LLM_MODEL"))
-    judge = make_llm(judge_provider, os.getenv("RAGAS_JUDGE_MODEL") or os.getenv("LLM_MODEL"))
-    embedder = Embedder(os.getenv("RAGAS_EMBEDDING_MODEL") or get_settings().embedding_model)
+    judge = make_llm(judge_provider, os.getenv("RAGAS_JUDGE_MODEL") or os.getenv("LLM_MODEL"),
+                     json_mode=True)
     engine = HybridRAGEngine(collection_name=args.collection)
 
+    # 1) Retrieval de toutes les questions, puis libération du reranker : sur une machine de
+    #    8 Go, bge-m3 + reranker + LLM local ne tiennent pas en mémoire en même temps.
+    retrieved = [(item, engine.search_with_trace(item["question"], 5)["final"]) for item in items]
+    engine._reranker._model = None
+    gc.collect()
+    # Answer Relevance réutilise l'embedder du moteur (pas de 2e copie de bge-m3 en mémoire)
+    custom = os.getenv("RAGAS_EMBEDDING_MODEL")
+    if custom and custom != get_settings().embedding_model:
+        from rag.embeddings import Embedder
+
+        embed = Embedder(custom).encode
+    else:
+        embed = engine.embedder.encode
+
+    # 2) Génération puis notation par le juge
     rows = []
-    for item in items:
-        hits = engine.search_with_trace(item["question"], 5)["final"]
-        rows.append(evaluate_item(item, hits, llm, judge, embedder.encode))
-        print(f"{item['id']} : {rows[-1]['answer'][:120]}")
+    for item, hits in retrieved:
+        rows.append(evaluate_item(item, hits, llm, judge, embed))
+        print(f"{item['id']} : {rows[-1]['answer'][:120]}", flush=True)
     print("\n" + results_table(rows))
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(rows, ensure_ascii=False, indent=2), "utf-8")
