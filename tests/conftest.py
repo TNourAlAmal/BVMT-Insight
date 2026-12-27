@@ -19,6 +19,7 @@ def _isolate_from_local_env(monkeypatch):
     for name in ("LLM_PROVIDER", "LLM_MODEL", "OPENAI_API_KEY", "ANTHROPIC_API_KEY",
                  "MISTRAL_API_KEY", "OLLAMA_BASE_URL", "TRACE_FILE", "CORS_ORIGINS"):
         monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("MODEL_DEVICE", "cpu")  # pas de GPU en CI
 
 
 def make_settings(**overrides) -> Settings:

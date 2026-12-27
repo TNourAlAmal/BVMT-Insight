@@ -5,7 +5,9 @@ class Embedder:
     def __init__(self, model_name: str):
         from sentence_transformers import SentenceTransformer
 
-        self.model = SentenceTransformer(model_name)
+        from rag.device import model_load_kwargs
+
+        self.model = SentenceTransformer(model_name, **model_load_kwargs())
         self.dim = self.model.get_sentence_embedding_dimension()
         self.max_seq_length = int(getattr(self.model, "max_seq_length", 0) or 0)
 

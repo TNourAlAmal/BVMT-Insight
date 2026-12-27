@@ -16,7 +16,9 @@ class CrossEncoderReranker:
         if self._model is None:
             from sentence_transformers import CrossEncoder
 
-            self._model = CrossEncoder(self.model_name)
+            from rag.device import model_load_kwargs
+
+            self._model = CrossEncoder(self.model_name, **model_load_kwargs())
         return self._model
 
     def rerank(self, query: str, candidates: list[Hit], top_k: int = 5) -> list[Hit]:
