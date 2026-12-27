@@ -169,7 +169,7 @@ async def query_rag(
     filters: dict | None = None,
     candidates: int = 20,
 ) -> AsyncIterator[dict[str, Any]]:
-    """Pipeline complet en générateur asynchrone (livrable séance 3 : query_rag -> AsyncGenerator).
+    """Pipeline complet en générateur asynchrone (query_rag -> AsyncGenerator).
 
     Émet, dans l'ordre :
       {"type": "sources", "sources": [...], "latencies_ms": {...}}  (Top-k après reranking)
