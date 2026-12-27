@@ -135,6 +135,15 @@ npm run typecheck && npm test && npm run build
 | Analytique | `src/components/AnalyticsPanel.tsx` | TTFT, latence totale, débit tokens/s, jauge de confiance (vert > 0,85, ambre 0,70 à 0,85, rouge < 0,70), latence par étape |
 | Fonctions pures | `src/lib/citations.ts` | Analyse des citations `[n]` et `[document, p. N]`, scores, seuils (tests Vitest) |
 
+### Captures d'écran
+Prises le 27/12/2026 avec la vraie recherche (bge-m3, BM25, bge-reranker-base sur CPU) et un **LLM simulé** : le texte de la réponse recopie le premier extrait.
+
+| Recherche en cours | Réponse, sources et latences |
+| :-: | :-: |
+| ![Étape en cours et bouton Stop](docs/captures/01_streaming.png) | ![Réponse avec citations et télémétrie](docs/captures/02_reponse.png) |
+| **Volet de la source citée** | **Réponse interrompue** |
+| ![Document, page, scores et texte exact](docs/captures/03_source_drawer.png) | ![Bouton Stop](docs/captures/04_stop.png) |
+
 ## Structure
 ```
 rag/          briques réutilisables : parsing (FR/AR + OCR), chunking, payload, embeddings,
