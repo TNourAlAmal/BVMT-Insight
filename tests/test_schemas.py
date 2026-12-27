@@ -98,3 +98,9 @@ def test_json_schemas_have_no_empty_object():
     req = QueryRequest.model_json_schema()
     assert req["properties"]["prompt"]["minLength"] == 3
     assert req["properties"]["top_k"]["maximum"] == 10
+
+
+def test_citation_keeps_the_exact_full_chunk_next_to_the_short_snippet():
+    text = "| Fonds | Montant |\n| :-- | --: |\n" + "| Industrie | 10 000 |\n" * 40
+    cit = CitationDTO.from_hit({"id": "c1", "content": text})
+    assert cit.content == text and len(cit.snippet) < len(text)

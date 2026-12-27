@@ -12,7 +12,8 @@ export interface Citation {
   chunk_type: string | null;
   score_rrf: number | null;
   score_cross: number | null;
-  snippet: string;
+  snippet: string; // début du chunk (300 caractères)
+  content?: string; // texte exact ; absent des anciens messages enregistrés
 }
 
 export interface StatusEvent {

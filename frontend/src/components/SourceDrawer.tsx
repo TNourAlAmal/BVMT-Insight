@@ -29,7 +29,7 @@ export function SourceDrawer({ citations, index, onClose, onSelect }: Props) {
   const copy = async () => {
     if (!citation) return;
     try {
-      await navigator.clipboard.writeText(`${citationReference(citation)} ${citation.snippet}`);
+      await navigator.clipboard.writeText(`${citationReference(citation)} ${citation.content || citation.snippet}`);
       setCopied(true);
     } catch {
       setCopied(false); // presse-papiers refusé par le navigateur : rien à faire
@@ -61,8 +61,9 @@ export function SourceDrawer({ citations, index, onClose, onSelect }: Props) {
                 {relevance !== null && (
                   <div className="meter"><span style={{ width: `${relevance * 100}%` }} /></div>
                 )}
-                <div className="muted small">score brut {citation.score_cross?.toFixed(4) ?? "n/d"}
-                   (sigmoïde du Cross-Encoder)</div>
+                <div className="muted small">
+                  {`probabilité ${citation.score_cross?.toFixed(4) ?? "n/d"} (sigmoïde)`}
+                </div>
               </div>
               <div>
                 <div className="muted">Score de fusion RRF</div>
@@ -73,7 +74,7 @@ export function SourceDrawer({ citations, index, onClose, onSelect }: Props) {
 
             <section>
               <div className="muted">Extrait indexé dans Qdrant</div>
-              <blockquote className="snippet">{citation.snippet}</blockquote>
+              <blockquote className="snippet">{citation.content || citation.snippet}</blockquote>
               <div className="muted small">Société : {citation.societe ?? "n/d"} · Exercice :{" "}
                 {citation.exercice ?? "n/d"} · Chunk : {citation.chunk_id}</div>
             </section>

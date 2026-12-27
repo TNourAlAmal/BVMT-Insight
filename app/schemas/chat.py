@@ -113,6 +113,7 @@ class CitationDTO(BaseModel):
     score_rrf: float | None = Field(None, description="Score de fusion RRF (dense + BM25).")
     score_cross: float | None = Field(None, description="Score du Cross-Encoder (reranking).")
     snippet: str = Field(..., max_length=SNIPPET_CHARS + 1, description="Début du chunk.")
+    content: str = Field("", description="Texte exact et complet du chunk indexé dans Qdrant.")
 
     @classmethod
     def from_hit(cls, hit: dict[str, Any]) -> CitationDTO:
@@ -131,6 +132,7 @@ class CitationDTO(BaseModel):
             score_rrf=hit.get("score_rrf"),
             score_cross=hit.get("score_cross"),
             snippet=snippet,
+            content=str(hit.get("content") or ""),
         )
 
 

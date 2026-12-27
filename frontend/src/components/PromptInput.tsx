@@ -25,7 +25,9 @@ export function PromptInput({ isStreaming, onSend, onStop }: Props) {
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) submit(); // Maj+Entrée : retour à la ligne
+    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return; // Maj+Entrée : ligne
+    e.preventDefault(); // sinon un retour à la ligne reste dans le champ vidé
+    submit();
   };
 
   return (
