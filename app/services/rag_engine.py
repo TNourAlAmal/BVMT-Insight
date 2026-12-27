@@ -39,6 +39,7 @@ class HybridRAGEngine:
         cfg = get_settings()
         self.qdrant_host = qdrant_host or cfg.qdrant_host
         self.qdrant_port = qdrant_port or cfg.qdrant_port
+        self.qdrant_timeout = cfg.qdrant_timeout
         self.collection_name = collection_name or cfg.collection
         self.embedding_model_name = embedding_model_name or cfg.embedding_model
         self.reranker_model_name = reranker_model_name or cfg.reranker_model
@@ -53,7 +54,9 @@ class HybridRAGEngine:
         if self._client is None:
             from qdrant_client import QdrantClient
 
-            self._client = QdrantClient(host=self.qdrant_host, port=self.qdrant_port)
+            self._client = QdrantClient(
+                host=self.qdrant_host, port=self.qdrant_port, timeout=self.qdrant_timeout
+            )
         return self._client
 
     @property
