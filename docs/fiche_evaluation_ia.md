@@ -50,12 +50,12 @@ Le TTFT du LLM n'est pas mesuré (aucun LLM branché).
 ### 5.1 Ce que disent les chiffres
 - **La fusion hybride est le meilleur mode mesuré** : Hit@1 0,76 et MRR@5 0,81, contre 0,65 / 0,77 en dense seul et 0,74 / 0,79 en BM25 seul. BM25 apporte les termes exacts (sigles, noms propres, montants) que le dense rate.
 - **Le reranker bge-reranker-base dégrade le Hit@1** : 0,70 contre 0,76 pour la fusion RRF. Sur les 46 questions, il remonte la bonne page en tête 5 fois (g01, g03, g17, g24, g42) et l'en fait sortir 8 fois (g06, g07, g19, g26, g27, g28, g41, g43). Sur les 19 questions pièges : Hit@1 de 16 en dense, 18 en RRF, 15 après reranking.
-- **Hit@5 identique (0,89)** pour BM25, RRF et reranker : le reranker réordonne le Top-5 sans y faire entrer de nouvelles bonnes pages.
+- **Hit@5 identique (0,89)** pour BM25, RRF et reranker, mais pas sur les mêmes questions : par rapport à RRF, le reranker fait entrer la bonne page dans le Top-5 pour g22 (rang 10 → 5) et g23 (rang 6 → 5), et la fait sortir pour g27 et g39. Le bilan est nul.
 - **Cas où le reranker aide nettement** : g14 (HEXAGONE), la bonne page obtient un score de 0,9998 et la suivante 0,0869 (`08a_poc_hexagone_g14.txt`) ; g01 (SOPIAT), la bonne page passe du rang 3 en dense au rang 1.
 
 ### 5.2 Hypothèses à vérifier
-1. Le reranker note le **chunk enfant de 128 mots** (`content`). Pour un tableau, l'enfant contient des lignes de chiffres sans en-tête ni intitulé : le Cross-Encoder le juge mal. Piste : noter `parent_content` (512 mots) ou préfixer l'en-tête du tableau.
-2. Plusieurs régressions renvoient la **page voisine** (g26 : p.30 au lieu de p.29, g19 : p.18 au lieu de p.26) : le même tableau ou la même note est à cheval sur deux pages. Une évaluation au niveau du document ou d'une plage de pages serait plus tolérante.
+1. Le reranker note le **chunk enfant de 128 mots** (`content`). Il ne voit donc ni le contexte autour de l'extrait, ni le titre du tableau : il peut mal le juger. Piste : noter `parent_content` (512 mots) ou préfixer l'en-tête du tableau.
+2. Une régression renvoie la **page voisine** (g26 : p.30 au lieu de p.29) ; les autres renvoient des pages éloignées (g19 : p.18 au lieu de p.26, g41 : p.45 au lieu de p.5). Une évaluation au niveau du document ou d'une plage de pages serait plus tolérante.
 3. bge-reranker-base est surtout entraîné sur l'anglais et le chinois. bge-reranker-v2-m3 (multilingue), prévu au cadrage, n'a pas encore été mesuré.
 4. Le jeu de référence n'est **pas encore validé humainement (0/46)** : un écart d'une question vaut 0,02.
 
