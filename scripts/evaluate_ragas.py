@@ -49,6 +49,7 @@ KEY_ENV = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY",
            "mistral": "MISTRAL_API_KEY"}
 KEYLESS = {"ollama"}  # LLM local : aucune clé
 DEFAULT_MODEL = {"anthropic": "claude-opus-5-5", "ollama": "llama3.2:3b"}
+MAX_OUTPUT_TOKENS = 1024
 REFUSAL = "Le corpus ne permet pas de conclure."
 
 GENERATION_SYSTEM = f"""Tu es un analyste financier qui répond en français.
@@ -149,15 +150,28 @@ def context_recall(judge: LLM, ground_truth: str, contexts: str) -> float:
 def evaluate_item(item: dict, hits: list[dict], llm: LLM, judge: LLM, embed) -> dict:
     contexts = format_contexts(hits)
     answer = generate_answer(llm, item["question"], contexts)
+    errors: dict[str, str] = {}
+
+    def measure(name: str, metric: Callable[[], float | None]) -> float | None:
+        """Note non mesurée (None) et raison conservée si le juge répond hors format."""
+        try:
+            return metric()
+        except (ValueError, KeyError, TypeError) as exc:
+            errors[name] = f"{type(exc).__name__}: {exc}"[:300]
+            return None
+
     return {
         "id": item["id"],
         "question": item["question"],
         "answer": answer,
         "ground_truth": item["ground_truth"],
         "sources": [f"{h.get('doc_id')} p.{h.get('page')}" for h in hits],
-        "faithfulness": faithfulness(judge, answer, contexts),
-        "answer_relevance": answer_relevance(judge, embed, item["question"], answer),
-        "context_recall": context_recall(judge, item["ground_truth"], contexts),
+        "faithfulness": measure("faithfulness", lambda: faithfulness(judge, answer, contexts)),
+        "answer_relevance": measure(
+            "answer_relevance", lambda: answer_relevance(judge, embed, item["question"], answer)),
+        "context_recall": measure(
+            "context_recall", lambda: context_recall(judge, item["ground_truth"], contexts)),
+        "judge_errors": errors,
     }
 
 
@@ -183,10 +197,13 @@ def ollama_llm(model: str, base_url: str, json_mode: bool = False, client=None) 
     if client is None:
         import httpx
 
-        client = httpx.Client(base_url=base_url, timeout=httpx.Timeout(10.0, read=None))
+        read = float(os.getenv("OLLAMA_TIMEOUT", "600"))
+        client = httpx.Client(base_url=base_url, timeout=httpx.Timeout(10.0, read=read))
 
     def call(system: str, user: str) -> str:
-        payload = {"model": model, "stream": False, "options": {"temperature": 0},
+        payload = {"model": model, "stream": False,
+                   # num_predict : un petit modèle peut boucler sans fin en mode JSON
+                   "options": {"temperature": 0, "num_predict": MAX_OUTPUT_TOKENS},
                    "messages": [{"role": "system", "content": system},
                                 {"role": "user", "content": user}]}
         if json_mode:
@@ -269,6 +286,9 @@ def results_table(rows: list[dict]) -> str:
     lines.append(f"| **Moyenne** | {fmt(mean([r['faithfulness'] for r in rows]))} | "
                  f"{fmt(mean([r['answer_relevance'] for r in rows]))} | "
                  f"{fmt(mean([r['context_recall'] for r in rows]))} |")
+    counts = [sum(r[m] is not None for r in rows)
+              for m in ("faithfulness", "answer_relevance", "context_recall")]
+    lines.append("| Notes valides | " + " | ".join(f"{c}/{len(rows)}" for c in counts) + " |")
     return "\n".join(lines)
 
 
@@ -321,10 +341,12 @@ def main() -> None:
     rows = []
     for item, hits in retrieved:
         rows.append(evaluate_item(item, hits, llm, judge, embed))
-        print(f"{item['id']} : {rows[-1]['answer'][:120]}", flush=True)
+        print(f"[{len(rows)}/{len(retrieved)}] {item['id']} : {rows[-1]['answer'][:120]}",
+              rows[-1]["judge_errors"] or "", flush=True)
+        # Écrit après chaque question : une interruption ne perd pas les notes déjà obtenues
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps(rows, ensure_ascii=False, indent=2), "utf-8")
     print("\n" + results_table(rows))
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps(rows, ensure_ascii=False, indent=2), "utf-8")
     print(f"Détail écrit : {args.out}")
 
 
