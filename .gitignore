@@ -13,11 +13,16 @@ venv/
 .mypy_cache/
 data/raw/*
 !data/raw/.gitkeep
-!data/raw/README.md
 data/processed/
+# corpus de test (PDF non versionnés, comme data/raw)
+data/raw_*/
 node_modules/
 .next/
 dist/
 .DS_Store
 .idea/
 .vscode/
+
+# journaux et inventaires locaux
+*.log
+inventory.txt

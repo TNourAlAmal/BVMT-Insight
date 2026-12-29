@@ -1,0 +1,9 @@
+$ python scripts/demo_rerank.py --collection bvmt_c128 --limit 3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\dev\bvmt-insight\rag\embeddings.py:9: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self.model.get_sentence_embedding_dimension()
+/usr/bin/bash: line 2:  2426 Segmentation fault         $PY "$@"
+
+real	1m33.626s
+user	0m0.015s
+sys	0m0.031s

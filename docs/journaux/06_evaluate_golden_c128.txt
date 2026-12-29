@@ -1,0 +1,76 @@
+$ python scripts/evaluate_golden.py --collection bvmt_c128 --docs BIAT_2024 --write-fiche --dump docs/journaux/eval_dump_c128.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+46 questions évaluées (0/46 validées humainement)
+C:\dev\bvmt-insight\rag\embeddings.py:9: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self.model.get_sentence_embedding_dimension()
+
+| Mode | Hit@1 | Hit@5 | MRR@5 |
+| :--- | :-: | :-: | :-: |
+| Dense seul | 0.65 | 0.93 | 0.77 |
+| BM25 seul | 0.74 | 0.89 | 0.79 |
+| Hybride RRF | 0.76 | 0.89 | 0.81 |
+| Hybride + reranker | 0.70 | 0.89 | 0.76 |
+
+| Étape | Moyenne (ms) | P95 (ms) | Seuil SLA (ms) | Statut |
+| :--- | :-: | :-: | :-: | :-: |
+| 1. Encodage de la requête (Bi-Encoder) | 4304.5 | 12762.0 | < 30 | Hors SLA |
+| 2. Recherche dense Qdrant (HNSW Top-20) | 549.7 | 1689.5 | < 40 | Hors SLA |
+| 3. Recherche sparse BM25 (Top-20) | 62.6 | 334.7 | < 15 | Hors SLA |
+| 4. Fusion par rangs RRF | 1.1 | 1.1 | < 5 | Validé |
+| 5. Reranking Cross-Encoder (Top-5) | 19151.4 | 39568.0 | < 150 | Hors SLA |
+
+Rang de la bonne page par mode (page renvoyée en tête), * = piège
+
+| Id | Type | Attendue | Dense | BM25 | RRF | Reranker |
+| :-- | :-- | :-: | :-: | :-: | :-: | :-: |
+| g01 | texte* | [1] | 3 (p.13) | 1 (p.1) | 2 (p.13) | 1 (p.1) |
+| g02 | texte* | [2] | 1 (p.2) | 1 (p.2) | 1 (p.2) | 1 (p.2) |
+| g03 | texte | [2] | 3 (p.64) | 1 (p.2) | 2 (p.64) | 1 (p.2) |
+| g04 | texte | [2] | 1 (p.2) | 1 (p.2) | 1 (p.2) | 1 (p.2) |
+| g05 | texte* | [2] | 1 (p.2) | 1 (p.2) | 1 (p.2) | 1 (p.2) |
+| g06 | texte* | [3] | 1 (p.3) | 1 (p.3) | 1 (p.3) | 2 (p.16) |
+| g07 | texte* | [3] | 1 (p.3) | 1 (p.3) | 1 (p.3) | 4 (p.24) |
+| g08 | texte | [3] | 1 (p.3) | 1 (p.3) | 1 (p.3) | 1 (p.3) |
+| g09 | texte* | [4] | 1 (p.4) | 1 (p.4) | 1 (p.4) | 1 (p.4) |
+| g10 | texte | [4] | 1 (p.4) | 1 (p.4) | 1 (p.4) | 1 (p.4) |
+| g11 | texte* | [4] | 1 (p.4) | 1 (p.4) | 1 (p.4) | 1 (p.4) |
+| g12 | texte* | [5] | 1 (p.5) | 1 (p.5) | 1 (p.5) | 1 (p.5) |
+| g13 | texte* | [5] | 1 (p.5) | 1 (p.5) | 1 (p.5) | 1 (p.5) |
+| g14 | texte* | [5] | 1 (p.5) | 1 (p.5) | 1 (p.5) | 1 (p.5) |
+| g15 | texte* | [6] | 2 (p.21) | 1 (p.6) | 1 (p.6) | 1 (p.6) |
+| g16 | texte | [6, 64] | 1 (p.6) | 1 (p.64) | 1 (p.6) | 1 (p.6) |
+| g17 | texte | [7, 63] | 4 (p.6) | 3 (p.62) | 3 (p.62) | 1 (p.63) |
+| g18 | texte | [26] | 1 (p.26) | 1 (p.26) | 1 (p.26) | 1 (p.26) |
+| g19 | texte | [26] | 2 (p.25) | 1 (p.26) | 1 (p.26) | 2 (p.18) |
+| g20 | tableau* | [10] | 1 (p.10) | 3 (p.12) | 1 (p.10) | 1 (p.10) |
+| g21 | tableau* | [11] | 1 (p.11) | 1 (p.11) | 1 (p.11) | 1 (p.11) |
+| g22 | tableau | [27] | - (p.17) | 3 (p.47) | 10 (p.6) | 5 (p.21) |
+| g23 | tableau | [27] | 3 (p.49) | 8 (p.48) | 6 (p.48) | 5 (p.62) |
+| g24 | tableau | [27] | 3 (p.54) | 2 (p.54) | 3 (p.54) | 1 (p.27) |
+| g25 | tableau* | [29] | 1 (p.29) | 1 (p.29) | 1 (p.29) | 1 (p.29) |
+| g26 | tableau* | [29] | 2 (p.55) | 1 (p.29) | 1 (p.29) | 3 (p.30) |
+| g27 | tableau* | [29] | 1 (p.29) | 5 (p.61) | 1 (p.29) | - (p.61) |
+| g28 | tableau | [30] | 3 (p.10) | 1 (p.30) | 1 (p.30) | 2 (p.43) |
+| g29 | tableau* | [39] | 1 (p.39) | 1 (p.39) | 1 (p.39) | 1 (p.39) |
+| g30 | tableau | [42] | 1 (p.42) | 3 (p.27) | 1 (p.42) | 1 (p.42) |
+| g31 | tableau* | [56] | 1 (p.56) | 1 (p.56) | 1 (p.56) | 1 (p.56) |
+| g32 | tableau | [58] | 1 (p.58) | 1 (p.58) | 1 (p.58) | 1 (p.58) |
+| g33 | tableau | [55] | 1 (p.55) | 1 (p.55) | 1 (p.55) | 1 (p.55) |
+| g34 | note | [32] | 1 (p.32) | 1 (p.32) | 1 (p.32) | 1 (p.32) |
+| g35 | note | [34] | 1 (p.34) | 1 (p.34) | 1 (p.34) | 1 (p.34) |
+| g36 | note | [60] | 1 (p.60) | 1 (p.60) | 1 (p.60) | 1 (p.60) |
+| g37 | note | [54] | 1 (p.54) | 4 (p.55) | 1 (p.54) | 1 (p.54) |
+| g38 | note* | [51] | 1 (p.51) | 1 (p.51) | 1 (p.51) | 1 (p.51) |
+| g39 | tableau | [27] | 3 (p.54) | - (p.33) | 5 (p.54) | - (p.54) |
+| g40 | tableau | [30] | 6 (p.54) | - (p.1) | 13 (p.54) | - (p.6) |
+| g41 | texte | [5] | 2 (p.7) | 1 (p.5) | 1 (p.5) | 4 (p.45) |
+| g42 | texte | [26] | 2 (p.25) | 1 (p.26) | 2 (p.25) | 1 (p.26) |
+| g43 | tableau | [29] | 1 (p.29) | 1 (p.29) | 1 (p.29) | 3 (p.58) |
+| g44 | tableau | [42] | 2 (p.33) | - (p.33) | 6 (p.33) | - (p.61) |
+| g45 | note | [34] | - (p.32) | 18 (p.32) | - (p.32) | - (p.32) |
+| g46 | note | [51] | 1 (p.51) | 1 (p.51) | 1 (p.51) | 1 (p.51) |
+Fiche écrite : C:\dev\bvmt-insight\docs\fiche_evaluation_ia.md
+
+real	19m12.885s
+user	0m0.030s
+sys	0m0.015s
