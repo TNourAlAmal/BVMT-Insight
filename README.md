@@ -117,6 +117,22 @@ python scripts/bench_stream.py                 # TTFB/TTFT/latence réels (API l
 python scripts/bench_stream.py --concurrent 10
 ```
 
+## Frontend (React + TypeScript)
+```bash
+cd frontend
+cp .env.local.example .env.local      # VITE_API_BASE_URL=http://localhost:8000
+npm install
+npm run dev                           # http://localhost:3000 (l'API doit tourner sur :8000)
+npm run typecheck && npm test && npm run build
+```
+| Élément | Fichier | Rôle |
+| :--- | :--- | :--- |
+| Hook de streaming | `src/hooks/useChatStream.ts` | POST SSE via `@microsoft/fetch-event-source`, `AbortController` (bouton Stop), tokens accumulés dans un `useRef` et affichés par `requestAnimationFrame` |
+| Fenêtre de chat | `src/components/ChatWindow.tsx` | Bulles, curseur clignotant, pastilles `[1]` `[2]` cliquables |
+| Volet des sources | `src/components/SourceDrawer.tsx` | Document, page, score Cross-Encoder (probabilité 0 à 1), score RRF, extrait exact, copier / fermer |
+| Analytique | `src/components/AnalyticsPanel.tsx` | TTFT, latence totale, débit tokens/s, jauge de confiance (vert > 0,85, ambre 0,70 à 0,85, rouge < 0,70), latence par étape |
+| Fonctions pures | `src/lib/citations.ts` | Analyse des citations `[n]` et `[document, p. N]`, scores, seuils (tests Vitest) |
+
 ## Structure
 ```
 rag/          briques réutilisables : parsing (FR/AR + OCR), chunking, payload, embeddings,
@@ -128,7 +144,8 @@ scripts/      ingest.py, search_test.py, benchmark_chunking.py, evaluate_golden.
               check_golden.py, review_golden.py, run_checks.ps1, bench_stream.py, check_async.py
 tests/        tests unitaires (modèles et Qdrant simulés)
 data/         raw/ corpus (non versionné) · benchmark_golden.json jeu de référence (46 questions)
-frontend/     interface utilisateur (à construire)
+frontend/     React + TypeScript strict (Vite, port 3000) : hook useChatStream, ChatWindow,
+              SourceDrawer, AnalyticsPanel
 docs/         démarche, composants, benchmarks, fiche d'évaluation, compréhension des résultats
 ```
 
