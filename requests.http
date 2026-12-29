@@ -1,0 +1,44 @@
+### BVMT-Insight API — requêtes de démonstration (extension VS Code « REST Client »)
+### Lancer d'abord : docker compose up -d   puis   uvicorn app.main:app --reload --port 8000
+@base = http://localhost:8000
+
+### 1. Santé (200 si tout répond, 503 sinon, avec le détail par composant)
+GET {{base}}/health
+
+### 2. Streaming SSE valide (commande du prof)
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+
+{"prompt": "Quelle est la rentabilité opérationnelle ?", "session_id": "test-123"}
+
+### 3. Streaming avec filtres de métadonnées (noms du payload ; company/year/doc_type acceptés)
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+
+{
+  "prompt": "Quel est le résultat net de l'exercice 2024 ?",
+  "session_id": "demo-biat",
+  "filters": {"societe": "biat", "exercice": 2024, "lang": "fr"},
+  "top_k": 5
+}
+
+### 4. Même flux en GET (compatible EventSource du navigateur)
+GET {{base}}/api/v1/chat/stream?prompt=Quel%20est%20le%20capital%20social%20%3F&session_id=test-123
+
+### 5. 422 : prompt vide
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+
+{"prompt": "", "session_id": "test-123"}
+
+### 6. 422 : session_id invalide (espace et point d'exclamation interdits)
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+
+{"prompt": "Quel est le résultat net ?", "session_id": "pas valide!"}
+
+### 7. Historique d'une session (preuve de persistance)
+GET {{base}}/api/v1/sessions/test-123/messages
+
+### 8. 404 : session inconnue (même format d'erreur)
+GET {{base}}/api/v1/sessions/session-inconnue/messages

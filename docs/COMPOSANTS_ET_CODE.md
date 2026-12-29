@@ -22,15 +22,15 @@ data/raw/<categorie>/<societe>_<annee>.pdf
 ## 2. Infrastructure (rôle MLOps — Nour)
 - **`docker-compose.yml`** (gabarit du prof) : `qdrant` (v1.9.0, REST 6333, gRPC 6334, volume `qdrant_data`) et `db` (PostgreSQL 16, volume `postgres_data`), réseau `backend-net`, healthchecks. Les ports et mots de passe viennent du `.env`.
 - **`.env.example`** : toutes les variables ; le vrai `.env` est ignoré par Git. Les tailles de chunk y sont aussi réglables.
-- **`.github/workflows/ci.yml`** : Ruff + Pytest à chaque push et pull request.
+- **`.github/workflows/ci.yml`** : Ruff, contrôle async (`scripts/check_async.py`) et Pytest avec couverture minimale de 80 % sur `app/`, à chaque push et pull request (sans torch : `requirements-ci.txt`).
 - **`rag/vectorstore.py`** : crée la collection (dimension du modèle, Cosine, HNSW m=16 / ef_construct=100) et les index de payload (`societe`, `category`, `doc_id`, `chunk_type` en keyword ; `exercice`, `page` en entier). `--recreate` repart d'une collection vide.
 - **`scripts/ingest.py`** : orchestre tout, de façon asynchrone.
 
 ## 3. Retrieval (rôle Retrieval — Wissal)
-- **`rag/parsing.py`** : `pdfplumber` extrait le texte et les tableaux de chaque page ; les tableaux sont convertis en Markdown (`table_to_markdown`). Les `.txt/.md` sont aussi acceptés.
+- **`rag/parsing.py`** : `pdfplumber` extrait le texte et les tableaux de chaque page ; les pages pauvres en texte passent par PDFium + Tesseract (français/arabe). Le texte arabe est normalisé et une inversion RTL n'est corrigée qu'en présence d'indices lexicaux ; chaque page reçoit `lang` et `extraction_mode`. Les `.txt/.md` sont aussi acceptés.
 - **`rag/chunking.py`** : `split_words(text, size, overlap)` = fenêtre glissante en mots. `build_chunks` crée pour chaque page des parents (512 mots), les découpe en enfants (128 mots, recouvrement 16) ; chaque tableau devient un chunk unique. Seul l'**enfant** est vectorisé ; le **parent** est stocké dans le payload (`parent_content`) pour être donné au LLM.
 - **`rag/payload.py`** : `parse_filename("stb_2023")` → société + exercice ; la catégorie vient du sous-dossier ; `point_id` = uuid5 déterministe.
-- **`rag/embeddings.py`** : charge `BAAI/bge-m3` (1024 dimensions, multilingue FR/AR) une seule fois ; vecteurs normalisés, donc Cosine = produit scalaire.
+- **`rag/embeddings.py`** : charge SentenceTransformer à la demande ; le modèle par défaut est `paraphrase-multilingual-MiniLM-L12-v2`, configurable via `EMBEDDING_MODEL_NAME`. La dimension est lue du modèle et les vecteurs sont normalisés.
 - **`scripts/search_test.py`** : embedding de la question → `client.search` avec filtre optionnel (`--societe`, `--exercice`, `--category`) → affichage du rang, score, source, page, extrait.
 - **`scripts/benchmark_chunking.py`** : compare deux collections (deux tailles de chunk) sur `data/eval/questions.jsonl` avec Hit@5 et MRR.
 
@@ -40,16 +40,27 @@ data/raw/<categorie>/<societe>_<annee>.pdf
   "doc_id": "stb_2023", "source": "stb_2023.pdf", "page": 45,
   "category": "rapport_annuel", "content": "<texte de l'enfant>",
   "societe": "stb", "exercice": 2023, "chunk_type": "text",
-  "chunk_index": 118, "parent_content": "<bloc parent de 512 mots>"
+  "chunk_index": 118, "parent_content": "<bloc parent de 512 mots>",
+  "lang": "fr", "extraction_mode": "native"
 }
 ```
 
-## 5. Ce qui reste à construire
-- `backend/` (Séance 4) : endpoints FastAPI, schémas Pydantic v2, streaming SSE, modèles SQLAlchemy.
-- `frontend/` (Séance 5) : fenêtre de chat en streaming, Source Drawer affichant le chunk cité et son score.
-- Retrieval hybride + reranker (Séance 3) dans `rag/`.
+## 5. Backend API (rôle MLOps / Backend — Nour)
+Détails, choix et réponses Q&R : [`ARCHITECTURE_BACKEND.md`](ARCHITECTURE_BACKEND.md).
+- **`app/main.py`** : `create_app()` ; le `lifespan` crée une fois la base, le moteur RAG (préchauffé), le LLM et le service de chat, rangés dans `app.state`. Middleware `X-Request-ID`, handlers d'erreurs, schémas SSE ajoutés à OpenAPI. `main.py` à la racine ré-exporte `app` pour `uvicorn main:app`.
+- **`app/api/v1/`** : `chat.py` (`POST`/`GET /api/v1/chat/stream`, SSE via `sse-starlette`), `health.py` (`GET /health`, 200/503), `sessions.py` (`GET /api/v1/sessions/{id}/messages`). `app/api/deps.py` : dépendances `Depends`.
+- **`app/schemas/`** : DTOs Pydantic v2 (`QueryRequest`, `MetadataFilters`, `CitationDTO`, union discriminée `StreamChunkDTO` sur `type`, `ErrorResponse`, `HealthResponse`).
+- **`app/models/chat.py` + `app/db/session.py`** : SQLAlchemy 2.0 async (asyncpg), tables `chat_sessions` et `chat_messages` (prompt, réponse, `cited_chunk_ids`, `latency_ms`, `ttft_ms`, `status`).
+- **`app/services/`** : `rag_engine.py` (moteur synchrone, inchangé), `rag_async.py` (appels du moteur dans `asyncio.to_thread`, verrou, budget de contexte), `llm.py` (OpenAI / Anthropic / Mistral en clients async + `FakeLLM`), `chat_service.py` (retrieval → sources → tokens → persistance, annulation).
+- **`app/core/`** : `config.py` (pydantic-settings), `exceptions.py` (format d'erreur uniforme), `middleware.py`, `logging.py`.
+- **`scripts/bench_stream.py`** (TTFB/TTFT/latence réels), **`scripts/check_async.py`** (aucun appel bloquant dans une `async def`, lancé en CI), **`api_tests.http`** (= `requests.http`).
 
-## 6. Questions probables en démo H3
+## 6. État d'avancement et reste à construire
+- **Implémenté :** parsing, chunking parent-document, tableaux dédiés, payload, embeddings, ingestion Qdrant, recherche dense, BM25, fusion RRF, reranker, API FastAPI (SSE, DTOs, persistance, santé, erreurs).
+- **PoC hybride disponible :** `rag_hybrid_poc.py`.
+- **À construire :** `frontend/` doit fournir la fenêtre de chat, les états idle/loading/error et le Source Drawer.
+
+## 7. Questions probables en démo H3
 - **Pourquoi HNSW ?** Graphe multicouche : recherche approchée en O(log n) au lieu d'un balayage complet ; `m` = liens par nœud, `ef_construct` = précision à la construction.
 - **Mémoire ?** 1024 dimensions × 4 octets ≈ 4 Ko par vecteur ; 500 000 chunks ≈ 2 Go de vecteurs, plus le graphe et le payload.
 - **Pourquoi pas de doublons si on relance ?** IDs déterministes (uuid5).

@@ -1,0 +1,1 @@
+Ragas : non mesuré, aucune clé LLM (OPENAI_API_KEY vide dans .env).

@@ -17,7 +17,12 @@ from rag.config import get_settings  # noqa: E402
 from rag.embeddings import Embedder  # noqa: E402
 
 
-def build_filter(societe: str | None, exercice: int | None, category: str | None):
+def build_filter(
+    societe: str | None,
+    exercice: int | None,
+    category: str | None,
+    lang: str | None = None,
+):
     must = []
     if societe:
         must.append(qm.FieldCondition(key="societe", match=qm.MatchValue(value=societe.lower())))
@@ -25,6 +30,8 @@ def build_filter(societe: str | None, exercice: int | None, category: str | None
         must.append(qm.FieldCondition(key="exercice", match=qm.MatchValue(value=exercice)))
     if category:
         must.append(qm.FieldCondition(key="category", match=qm.MatchValue(value=category)))
+    if lang:
+        must.append(qm.FieldCondition(key="lang", match=qm.MatchValue(value=lang)))
     return qm.Filter(must=must) if must else None
 
 
@@ -47,9 +54,10 @@ def main() -> None:
     p.add_argument("--societe")
     p.add_argument("--exercice", type=int)
     p.add_argument("--category")
+    p.add_argument("--lang", choices=["fr", "ar", "mixed"])
     a = p.parse_args()
 
-    flt = build_filter(a.societe, a.exercice, a.category)
+    flt = build_filter(a.societe, a.exercice, a.category, a.lang)
     results = search(a.query, a.top_k, a.collection, flt)
     print("=" * 80)
     print(f"TOP-{a.top_k} | collection={a.collection} | question : {a.query}")
@@ -57,7 +65,8 @@ def main() -> None:
     for rank, hit in enumerate(results, start=1):
         pl = hit.payload or {}
         print(f"\n[{rank}] score={hit.score:.4f} | {pl.get('source')} p.{pl.get('page')} "
-              f"| {pl.get('societe')} {pl.get('exercice')} | {pl.get('chunk_type')}")
+              f"| {pl.get('societe')} {pl.get('exercice')} | {pl.get('chunk_type')} "
+              f"| {pl.get('lang')}")
         print((pl.get("content") or "")[:250].replace("\n", " ") + "...")
 
 

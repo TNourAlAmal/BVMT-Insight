@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+!.env.local.example
 *.pem
 *.key
 secrets/
@@ -13,11 +14,25 @@ venv/
 .mypy_cache/
 data/raw/*
 !data/raw/.gitkeep
-!data/raw/README.md
 data/processed/
+# corpus de test (PDF non versionnés, comme data/raw)
+data/raw_*/
 node_modules/
 .next/
 dist/
 .DS_Store
 .idea/
 .vscode/
+
+# journaux et inventaires locaux
+*.log
+inventory.txt
+
+# Traces MLOps de l API (une ligne JSON par requete)
+logs/
+
+# couverture de tests
+.coverage
+coverage.xml
+htmlcov/
+*.tsbuildinfo

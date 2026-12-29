@@ -1,6 +1,13 @@
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebook : style compact propre aux cellules ; les erreurs réelles (F) restent contrôlées
+"notebooks/*.ipynb" = ["E402", "E501", "E701", "E702", "E741", "I001"]
+
+[tool.coverage.run]
+source = ["app"]

@@ -4,14 +4,48 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main, develop]
+
+# Une nouvelle poussée sur la même branche annule l'exécution précédente
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  quality:
+  backend:
+    name: Backend (ruff, async, pytest)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: pip install ruff pytest
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      # Sans torch : modèles, Qdrant et LLM sont simulés ; SQLite async remplace PostgreSQL
+      - run: pip install -r requirements-ci.txt
       - run: ruff check .
-      - run: pytest -q
+      - run: python scripts/check_async.py
+      - run: pytest -q --cov=app --cov-report=term --cov-report=xml --cov-fail-under=80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-backend
+          path: coverage.xml
+
+  frontend:
+    name: Frontend (TypeScript, Vitest, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

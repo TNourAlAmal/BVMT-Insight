@@ -1,0 +1,101 @@
+{
+  "mode": "5 requêtes séquentielles",
+  "wall_ms": 310485.2,
+  "rows": [
+    {
+      "prompt": "Quelle est la rentabilité opérationnelle ?",
+      "ttfb_ms": 384.9,
+      "ttft_ms": 63258.9,
+      "total_ms": 64321.2,
+      "tokens": 53,
+      "end": "done",
+      "server_ttft_ms": 62874.8,
+      "server_total_ms": 63820.0,
+      "retrieval_ms": 62846.1,
+      "engine_latencies_ms": {
+        "encode": 3500.4,
+        "dense": 173.4,
+        "sparse": 21.4,
+        "rrf": 0.5,
+        "rerank": 59146.3
+      },
+      "llm": "fake"
+    },
+    {
+      "prompt": "Quel est le résultat net de l'exercice 2024 ?",
+      "ttfb_ms": 31.8,
+      "ttft_ms": 57576.5,
+      "total_ms": 58723.4,
+      "tokens": 53,
+      "end": "done",
+      "server_ttft_ms": 57543.4,
+      "server_total_ms": 58507.0,
+      "retrieval_ms": 57520.4,
+      "engine_latencies_ms": {
+        "encode": 4304.1,
+        "dense": 156.5,
+        "sparse": 17.4,
+        "rrf": 0.2,
+        "rerank": 53038.5
+      },
+      "llm": "fake"
+    },
+    {
+      "prompt": "Quel est le montant du capital social ?",
+      "ttfb_ms": 32.0,
+      "ttft_ms": 63821.8,
+      "total_ms": 64944.2,
+      "tokens": 53,
+      "end": "done",
+      "server_ttft_ms": 63802.3,
+      "server_total_ms": 64686.8,
+      "retrieval_ms": 63771.4,
+      "engine_latencies_ms": {
+        "encode": 3962.3,
+        "dense": 199.5,
+        "sparse": 25.5,
+        "rrf": 0.3,
+        "rerank": 59578.4
+      },
+      "llm": "fake"
+    },
+    {
+      "prompt": "Comment évolue le produit net bancaire ?",
+      "ttfb_ms": 73.8,
+      "ttft_ms": 62326.7,
+      "total_ms": 63303.4,
+      "tokens": 53,
+      "end": "done",
+      "server_ttft_ms": 62262.1,
+      "server_total_ms": 63110.1,
+      "retrieval_ms": 62239.3,
+      "engine_latencies_ms": {
+        "encode": 3360.9,
+        "dense": 216.7,
+        "sparse": 17.1,
+        "rrf": 0.1,
+        "rerank": 58638.9
+      },
+      "llm": "fake"
+    },
+    {
+      "prompt": "Quel est le total des dépôts de la clientèle ?",
+      "ttfb_ms": 30.7,
+      "ttft_ms": 58207.3,
+      "total_ms": 59191.6,
+      "tokens": 53,
+      "end": "done",
+      "server_ttft_ms": 58178.1,
+      "server_total_ms": 59046.1,
+      "retrieval_ms": 58149.0,
+      "engine_latencies_ms": {
+        "encode": 3791.0,
+        "dense": 249.5,
+        "sparse": 25.2,
+        "rrf": 0.2,
+        "rerank": 54077.6
+      },
+      "llm": "fake"
+    }
+  ]
+}
