@@ -90,7 +90,9 @@ async def run(args: argparse.Namespace) -> None:
             "Plus de 20%% des chunks seront tronqués à l'encodage (la fin n'est pas vectorisée) : "
             "réduisez --child-words (ex. 64 --overlap 8 --parent-words 256) ou changez de modèle."
         )
-    client = AsyncQdrantClient(host=cfg.qdrant_host, port=cfg.qdrant_port)
+    client = AsyncQdrantClient(
+        host=cfg.qdrant_host, port=cfg.qdrant_port, timeout=cfg.qdrant_timeout
+    )
     try:
         await ensure_collection(client, args.collection, embedder.dim, args.recreate)
         total = len(points)

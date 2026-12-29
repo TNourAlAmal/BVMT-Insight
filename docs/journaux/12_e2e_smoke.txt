@@ -1,0 +1,9 @@
+$ python scripts/e2e_smoke.py   # LLM simulé, bge-m3 + bge-reranker-base sur CPU
+OK  health        status=ok llm=fake
+OK  stream order  57 événements, TTFT client 6833 ms, total 7803 ms, sources ['BIAT_2024 p.5', 'BIAT_2024 p.22', 'BIAT_2024 p.63', 'BIAT_2024 p.16', 'BIAT_2024 p.14']
+OK  422           HTTP 422
+OK  cancel        coupé après 2 tokens
+OK  history       statuts en base : ['completed', 'cancelled']
+
+5/5 vérifications passées
+code de sortie 0

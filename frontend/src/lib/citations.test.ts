@@ -55,7 +55,7 @@ describe("scores et confiance", () => {
     expect(averageConfidence([])).toBeNull();
   });
 
-  it("applique les seuils vert / ambre / rouge de la séance 5", () => {
+  it("applique les seuils vert / ambre / rouge", () => {
     expect(confidenceLevel(0.9)).toBe("high");
     expect(confidenceLevel(0.85)).toBe("medium");
     expect(confidenceLevel(0.7)).toBe("medium");

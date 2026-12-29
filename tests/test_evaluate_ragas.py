@@ -96,3 +96,12 @@ def test_ollama_is_keyless_and_judge_requests_json():
     gen = er.ollama_llm("qwen2.5:3b", "http://ollama", client=client)
     gen("s", "u")
     assert "format" not in seen[1]
+    assert all(call["options"]["num_predict"] > 0 for call in seen)  # jamais sans limite
+
+
+def test_unusable_judge_reply_is_reported_as_not_measured():
+    item = {"id": "g01", "question": "q", "ground_truth": "vérité"}
+    row = er.evaluate_item(item, [], lambda s, u: "réponse", lambda s, u: '{"claims": ["a', None)
+    assert row["faithfulness"] is None and row["context_recall"] is None
+    assert set(row["judge_errors"]) == {"faithfulness", "answer_relevance", "context_recall"}
+    assert "| Notes valides | 0/1 | 0/1 | 0/1 |" in er.results_table([row])

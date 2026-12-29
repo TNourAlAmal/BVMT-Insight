@@ -63,7 +63,7 @@ export function averageConfidence(citations: Citation[]): number | null {
 
 export type ConfidenceLevel = "high" | "medium" | "low";
 
-/** Seuils de la séance 5 : vert > 0,85 ; ambre 0,70 à 0,85 ; rouge < 0,70. */
+/** Seuils de confiance : vert > 0,85 ; ambre 0,70 à 0,85 ; rouge < 0,70. */
 export function confidenceLevel(value: number): ConfidenceLevel {
   if (value > 0.85) return "high";
   if (value >= 0.7) return "medium";

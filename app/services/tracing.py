@@ -1,6 +1,6 @@
 """Traces MLOps : une ligne JSON par requête RAG (fichier JSONL), sans service externe.
 
-Contenu d'une trace (cf. séance 3, « Ce que capture une trace de RAG ») : entrée utilisateur et
+Contenu d'une trace (« ce que capture une trace de RAG ») : entrée utilisateur et
 session, latences par étape (encodage, dense, BM25, RRF, reranking), candidats avant reranking et
 Top-k après, taille du contexte envoyé au LLM, TTFT, latence totale, nombre de fragments générés,
 fournisseur et modèle LLM, statut final.
