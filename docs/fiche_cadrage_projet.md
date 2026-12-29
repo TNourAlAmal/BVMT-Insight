@@ -10,7 +10,7 @@
   1. Wissal Ait Brahim — Lead Data / Retrieval
   2. Nour Al Amal Torkhani — Lead Backend / MLOps
   3. Tayssir Amira — Lead Frontend
-- **Dépôt GitHub :** `https://github.com/lolaaa1/BVMT-Insight`
+- **Dépôt GitHub :** `https://github.com/TNourAlAmal/BVMT-Insight`
 - **Branche principale :** `main` (protégée) — branches `feature/*`, Conventional Commits
 
 ---
