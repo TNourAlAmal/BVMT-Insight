@@ -1,8 +1,10 @@
 """Moteur RAG hybride : dense (Qdrant) + BM25 -> fusion RRF -> reranking Cross-Encoder."""
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
+from collections.abc import AsyncIterator
 from typing import Any
 
 from rag.config import get_settings
@@ -152,3 +154,49 @@ class HybridRAGEngine:
             for h in hits
         )
         return round(chars / 4)
+
+
+# --------------------------------------------------------------------------- interface async
+_default_engine: HybridRAGEngine | None = None
+
+
+async def query_rag(
+    query: str,
+    *,
+    engine: Any = None,
+    llm: Any = None,
+    top_k: int = 5,
+    filters: dict | None = None,
+    candidates: int = 20,
+) -> AsyncIterator[dict[str, Any]]:
+    """Pipeline complet en générateur asynchrone (livrable séance 3 : query_rag -> AsyncGenerator).
+
+    Émet, dans l'ordre :
+      {"type": "sources", "sources": [...], "latencies_ms": {...}}  (Top-k après reranking)
+      {"type": "token", "content": "..."}                            (fragments du LLM)
+      {"type": "done", "total_ms": ..., "ttft_ms": ...}
+    Le moteur (CPU) tourne dans un thread pour ne pas bloquer l'event loop. `engine` et `llm`
+    sont injectables ; par défaut : un HybridRAGEngine partagé et le LLM configuré (.env).
+    """
+    global _default_engine
+    started = time.perf_counter()
+    if engine is None:
+        _default_engine = _default_engine or HybridRAGEngine()
+        engine = _default_engine
+    if llm is None:
+        from app.core.config import get_settings as get_api_settings
+        from app.services.llm import build_llm
+
+        llm = build_llm(get_api_settings())
+    from app.services.llm import format_contexts
+
+    trace = await asyncio.to_thread(engine.search_with_trace, query, top_k, filters, candidates)
+    hits = list(trace["final"])
+    yield {"type": "sources", "sources": hits, "latencies_ms": trace.get("latencies_ms", {})}
+    ttft_ms = None
+    async for token in llm.stream(query, format_contexts(hits)):
+        if ttft_ms is None:
+            ttft_ms = round((time.perf_counter() - started) * 1000, 1)
+        yield {"type": "token", "content": token}
+    yield {"type": "done", "total_ms": round((time.perf_counter() - started) * 1000, 1),
+           "ttft_ms": ttft_ms}
