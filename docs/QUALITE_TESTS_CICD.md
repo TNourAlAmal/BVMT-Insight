@@ -6,17 +6,17 @@ Ce document décrit comment la qualité de BVMT-Insight est contrôlée : tests 
 
 | Niveau | Outil | Ce qui est réel / simulé | Nombre | Où |
 | :--- | :--- | :--- | ---: | :--- |
-| Unitaires backend | pytest | fonctions pures (chunking, RRF, BM25, parsing, schémas) | 148 au total | `tests/` |
+| Unitaires backend | pytest | fonctions pures (chunking, RRF, BM25, parsing, schémas) | 149 au total | `tests/` |
 | Intégration API | pytest + httpx `ASGITransport` | FastAPI réelle, SQLite async en mémoire ; moteur RAG et LLM factices (`tests/fakes.py`) | (inclus) | `tests/test_chat_stream.py`, `test_cancel.py`, `test_persistence.py`… |
 | Unitaires frontend | Vitest | fonctions pures (citations, scores, seuils de confiance, latences) | 9 | `frontend/src/lib/citations.test.ts` |
 | Typage frontend | `tsc --noEmit` (mode strict, `noUncheckedIndexedAccess`) | tout le frontend | — | `frontend/tsconfig.json` |
 | Bout en bout (E2E) asynchrone | `scripts/e2e_smoke.py` (httpx async) | **pile réelle** : Qdrant, PostgreSQL, bge-m3, reranker, LLM | 5 vérifications | à lancer avec l'API démarrée |
 
-Répartition des 148 tests backend par fichier : schémas 24 · parsing 11 · retrieval 10 · services 10 · traces/CORS/Ollama 10 · chunking 9 · Ragas 9 · base de données 8 · flux SSE 8 · choix GPU/CPU 7 · moteur RAG 6 · exceptions 5 · golden 5 · annulation 4 · health 4 · payload 4 · revue golden 4 · embeddings 3 · persistance 3 · ingestion 2 · reranker 2.
+Répartition des 149 tests backend par fichier : schémas 24 · parsing 11 · retrieval 10 · services 10 · traces/CORS/Ollama 10 · chunking 9 · Ragas 10 · base de données 8 · flux SSE 8 · choix GPU/CPU 7 · moteur RAG 6 · exceptions 5 · golden 5 · annulation 4 · health 4 · payload 4 · revue golden 4 · embeddings 3 · persistance 3 · ingestion 2 · reranker 2.
 
 ### Pourquoi simuler le moteur et le LLM dans pytest ?
 - **Déterminisme** : un LLM réel ne donne pas deux fois la même réponse ; un test doit échouer seulement si le code change.
-- **Vitesse** : 148 tests en 5 à 16 s selon la charge de la machine, alors qu'une seule question prend 7 à 10 s avec les vrais modèles sur CPU (bge-reranker-base).
+- **Vitesse** : 149 tests en 4 à 16 s selon la charge de la machine, alors qu'une seule question prend 7 à 10 s avec les vrais modèles sur CPU (bge-reranker-base).
 - **CI sans GPU ni clé** : la CI installe `requirements-ci.txt` (sans torch), sans Qdrant ni clé API.
 
 Ce qui reste testé en vrai, hors pytest : `scripts/e2e_smoke.py` (pile complète), `scripts/bench_stream.py` (latences) et `scripts/evaluate_golden.py` (qualité du retrieval sur le jeu de référence).
